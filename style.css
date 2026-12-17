@@ -4785,5 +4785,264 @@ a {
   }
 }
 
+/* ==========================================================================
+   Blog Reading Page — Beta Dark Mode Toggle & Theme
+   ========================================================================== */
+
+.blog-post-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-bottom: 1.75rem;
+}
+
+.blog-post-topbar .blog-back-link {
+  margin-bottom: 0;
+}
+
+.blog-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 100px;
+  border: 1.5px solid var(--overlay-border);
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--text-dark);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.blog-theme-toggle:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  transform: translateY(-1px);
+}
+
+.blog-theme-toggle svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.blog-theme-toggle .icon-sun {
+  display: none;
+}
+
+.blog-beta-chip {
+  font-size: 0.66rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.14rem 0.48rem;
+  border-radius: 100px;
+  background: var(--tab-active);
+  color: #0b5e21;
+}
+
+/* Dark Mode Scope (Blog Post Reading Pages Only) */
+body.blog-post-page.blog-dark {
+  background-color: #0b160f;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(90, 239, 126, 0.07) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(23, 179, 64, 0.07) 0px, transparent 50%);
+  color: #e4f2e8;
+}
+
+body.blog-post-page.blog-dark .navbar {
+  background-color: rgba(11, 22, 15, 0.94);
+  border-bottom-color: rgba(130, 239, 162, 0.14);
+}
+
+body.blog-post-page.blog-dark .nav-links a:not(.btn) {
+  color: #d6eadc;
+}
+
+body.blog-post-page.blog-dark .nav-links a:not(.btn):hover {
+  color: #5aef7e;
+}
+
+body.blog-post-page.blog-dark .blog-post-hero {
+  background: rgba(17, 33, 24, 0.72);
+  border-bottom-color: rgba(130, 239, 162, 0.14);
+}
+
+body.blog-post-page.blog-dark .blog-post-hero h1,
+body.blog-post-page.blog-dark .blog-prose h1,
+body.blog-post-page.blog-dark .blog-prose h2,
+body.blog-post-page.blog-dark .blog-prose h3,
+body.blog-post-page.blog-dark .blog-prose h4,
+body.blog-post-page.blog-dark .blog-nav-title,
+body.blog-post-page.blog-dark .blog-cta-box h3 {
+  color: #f1fbf4;
+}
+
+body.blog-post-page.blog-dark .blog-post-subtitle {
+  color: #b7d2bf;
+}
+
+body.blog-post-page.blog-dark .blog-post-meta {
+  color: #93b39d;
+}
+
+body.blog-post-page.blog-dark .blog-post-meta strong {
+  color: #e4f2e8;
+}
+
+body.blog-post-page.blog-dark .blog-back-link {
+  background: rgba(90, 239, 126, 0.1);
+  border-color: rgba(90, 239, 126, 0.24);
+  color: #5aef7e;
+}
+
+body.blog-post-page.blog-dark .blog-back-link:hover {
+  background: rgba(90, 239, 126, 0.18);
+}
+
+body.blog-post-page.blog-dark .blog-theme-toggle {
+  background: rgba(21, 41, 29, 0.92);
+  border-color: rgba(130, 239, 162, 0.28);
+  color: #e8f5ec;
+}
+
+body.blog-post-page.blog-dark .blog-theme-toggle:hover {
+  border-color: #5aef7e;
+  color: #5aef7e;
+}
+
+body.blog-post-page.blog-dark .blog-theme-toggle .icon-moon {
+  display: none;
+}
+
+body.blog-post-page.blog-dark .blog-theme-toggle .icon-sun {
+  display: inline-block;
+  color: #82efa2;
+}
+
+body.blog-post-page.blog-dark .blog-beta-chip {
+  background: rgba(90, 239, 126, 0.16);
+  color: #82efa2;
+}
+
+body.blog-post-page.blog-dark .blog-prose {
+  background: #112118;
+  border-color: rgba(130, 239, 162, 0.14);
+  color: #dcece1;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.35);
+}
+
+body.blog-post-page.blog-dark .blog-prose h6,
+body.blog-post-page.blog-dark .blog-prose figcaption,
+body.blog-post-page.blog-dark .blog-prose .image-caption {
+  color: #93b39d;
+}
+
+body.blog-post-page.blog-dark .blog-prose a:not(.blog-image-link):not(.footnote-anchor):not(.footnote-number),
+body.blog-post-page.blog-dark .blog-post-meta .blog-substack-ext,
+body.blog-post-page.blog-dark .blog-nav-label {
+  color: #5aef7e;
+  text-decoration-color: rgba(90, 239, 126, 0.45);
+}
+
+body.blog-post-page.blog-dark .blog-prose blockquote {
+  background: rgba(90, 239, 126, 0.07);
+  border-left-color: #5aef7e;
+  color: #cce3d3;
+}
+
+body.blog-post-page.blog-dark .blog-prose code {
+  background: rgba(130, 239, 162, 0.12);
+  color: #a4f7bc;
+}
+
+body.blog-post-page.blog-dark .blog-prose pre {
+  background: #07100a;
+  border: 1px solid rgba(130, 239, 162, 0.14);
+}
+
+body.blog-post-page.blog-dark .blog-prose hr,
+body.blog-post-page.blog-dark .blog-prose .footnote {
+  border-top-color: rgba(130, 239, 162, 0.14);
+}
+
+body.blog-post-page.blog-dark .blog-prose .footnote {
+  color: #a3c0ac;
+}
+
+body.blog-post-page.blog-dark .blog-prose .footnote-anchor {
+  background: rgba(90, 239, 126, 0.2);
+  color: #82efa2;
+}
+
+body.blog-post-page.blog-dark .blog-prose .footnote-number {
+  color: #5aef7e;
+}
+
+body.blog-post-page.blog-dark .blog-prose img,
+body.blog-post-page.blog-dark .blog-video-wrap video {
+  border-color: rgba(130, 239, 162, 0.16);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.4);
+}
+
+body.blog-post-page.blog-dark .blog-nav-card {
+  background: #112118;
+  border-color: rgba(130, 239, 162, 0.14);
+}
+
+body.blog-post-page.blog-dark .blog-nav-card:hover {
+  border-color: #5aef7e;
+}
+
+body.blog-post-page.blog-dark .blog-cta-box {
+  background: #142a1d;
+  border-color: rgba(90, 239, 126, 0.24);
+}
+
+body.blog-post-page.blog-dark .blog-cta-box p {
+  color: #b7d2bf;
+}
+
+body.blog-post-page.blog-dark .main-footer {
+  background-color: #08120c;
+  border-top-color: rgba(130, 239, 162, 0.12);
+  color: #c5decb;
+}
+
+body.blog-post-page.blog-dark .brand-footer,
+body.blog-post-page.blog-dark .footer-heading {
+  color: #f1fbf4;
+}
+
+body.blog-post-page.blog-dark .footer-tagline,
+body.blog-post-page.blog-dark .footer-list a,
+body.blog-post-page.blog-dark .footer-bottom-left {
+  color: #93b39d;
+}
+
+body.blog-post-page.blog-dark .footer-list a:hover {
+  color: #5aef7e;
+}
+
+body.blog-post-page.blog-dark .footer-bottom {
+  border-top-color: rgba(130, 239, 162, 0.12);
+}
+
+body.blog-post-page.blog-dark .license-pill {
+  background: rgba(90, 239, 126, 0.1);
+  border-color: rgba(90, 239, 126, 0.2);
+  color: #b7d2bf;
+}
+
+body.blog-post-page.blog-dark .back-to-top {
+  background: rgba(17, 33, 24, 0.9);
+  border-color: rgba(130, 239, 162, 0.25);
+  color: #e8f5ec;
+}
+
+
 
 

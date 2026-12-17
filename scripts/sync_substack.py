@@ -28,7 +28,7 @@ SITE_URL = "https://leefbrowser.site"
 SUBSTACK_URL = "https://madebyqtech.substack.com"
 DEFAULT_FEED_URL = f"{SUBSTACK_URL}/feed"
 DEFAULT_REQUIRED_TAG = "leef"
-STYLE_VERSION = "1.3.0"
+STYLE_VERSION = "1.3.3"
 SCRIPT_VERSION = "1.2.3"
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -727,19 +727,40 @@ def render_post_page(post: dict, newer_post: dict | None, older_post: dict | Non
   <script type="application/ld+json">{ld_json}</script>
 </head>
 
-<body class="docs-page">
+<body class="docs-page blog-post-page">
+  <script>try{{if(localStorage.getItem('leef_blog_dark_mode')==='1')document.body.classList.add('blog-dark');}}catch(e){{}}</script>
 {render_navbar(prefix)}
 
   <header class="blog-post-hero">
     <div class="container">
       <div class="blog-post-hero-inner">
-        <a href="../" class="blog-back-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-          </svg>
-          All Blog Posts
-        </a>
+        <div class="blog-post-topbar">
+          <a href="../" class="blog-back-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            All Blog Posts
+          </a>
+          <button type="button" id="blog-theme-toggle" class="blog-theme-toggle" aria-pressed="false" title="Toggle Dark Mode (Beta)">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <span id="blog-theme-label">Dark Mode</span>
+            <span class="blog-beta-chip">Beta</span>
+          </button>
+        </div>
         <h1>{html.escape(title)}</h1>{subtitle_html}
         <div class="blog-post-meta">
           <span>By <strong>{html.escape(post['author'])}</strong></span>
@@ -770,6 +791,24 @@ def render_post_page(post: dict, newer_post: dict | None, older_post: dict | Non
 {render_footer(prefix)}
 
   <script src="{prefix}script.js?v={SCRIPT_VERSION}"></script>
+  <script>
+    (() => {{
+      const btn = document.getElementById('blog-theme-toggle');
+      const label = document.getElementById('blog-theme-label');
+      if (!btn) return;
+      function sync() {{
+        const isDark = document.body.classList.contains('blog-dark');
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        if (label) label.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+      }}
+      btn.addEventListener('click', () => {{
+        const isDark = document.body.classList.toggle('blog-dark');
+        try {{ localStorage.setItem('leef_blog_dark_mode', isDark ? '1' : '0'); }} catch (e) {{}}
+        sync();
+      }});
+      sync();
+    }})();
+  </script>
 </body>
 
 </html>
