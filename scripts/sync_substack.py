@@ -217,8 +217,8 @@ def fetch_feed_xml(feed_url: str, feed_file: Path | None = None) -> bytes:
     req = urllib.request.Request(
         feed_url,
         headers={
-            "User-Agent": "LeefBlogSync/1.0 (+https://leefbrowser.site)",
-            "Accept": "application/rss+xml, application/xml, text/xml",
+            "User-Agent": "Mozilla/5.0 (compatible; LeefBlogSync/1.0; +https://leefbrowser.site)",
+            "Accept": "application/rss+xml, application/xml, text/xml, */*",
         },
     )
     with urllib.request.urlopen(req, timeout=25) as resp:
@@ -865,7 +865,11 @@ def main() -> None:
     args = parser.parse_args()
 
     required_tag = args.tag.strip() or None
-    xml_bytes = fetch_feed_xml(args.feed_url, args.feed_file)
+    try:
+        xml_bytes = fetch_feed_xml(args.feed_url, args.feed_file)
+    except Exception as exc:
+        print(f"Warning: Could not fetch Substack feed ({exc}). Keeping existing blog posts unchanged.")
+        return
     slugs = extract_feed_slugs(xml_bytes)
     tags_by_slug = fetch_post_tags_by_slug(slugs, SUBSTACK_URL) if required_tag and not args.feed_file else {}
     feed_posts, oldest_raw_ts = parse_feed(xml_bytes, required_tag=required_tag, tags_by_slug=tags_by_slug)
