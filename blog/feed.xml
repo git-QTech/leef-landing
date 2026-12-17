@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Leef Browser Blog</title>
+    <link>https://leefbrowser.site/blog/</link>
+    <description>Release notes and development updates for Leef Browser by QTech.</description>
+    <language>en</language>
+    <lastBuildDate>Sun, 28 Jun 2026 05:52:24 +0000</lastBuildDate>
+    <atom:link href="https://leefbrowser.site/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Leef v1.1.0</title>
+      <link>https://leefbrowser.site/blog/leef-v110/</link>
+      <guid isPermaLink="true">https://leefbrowser.site/blog/leef-v110/</guid>
+      <pubDate>Sun, 28 Jun 2026 05:52:24 +0000</pubDate>
+      <description>Live Sports Scores &amp; News Control — We’re releasing v1.1.0 today, and it’s Windows only for now. Before you ask: yes, we know macOS and Linux exist. We’re working on them. We’re just two people, we develop…</description>
+    </item>
+    <item>
+      <title>Leef 1.0.0 release</title>
+      <link>https://leefbrowser.site/blog/leef-100-release/</link>
+      <guid isPermaLink="true">https://leefbrowser.site/blog/leef-100-release/</guid>
+      <pubDate>Sat, 13 Jun 2026 19:25:23 +0000</pubDate>
+      <description>We started our alpha testing back in March.</description>
+    </item>
+    <item>
+      <title>3 New languages in Leef v1.0.0</title>
+      <link>https://leefbrowser.site/blog/3-new-languages-in-leef-v100/</link>
+      <guid isPermaLink="true">https://leefbrowser.site/blog/3-new-languages-in-leef-v100/</guid>
+      <pubDate>Tue, 26 May 2026 20:56:00 +0000</pubDate>
+      <description>Welcome Dutch, French and Spanish to the party!</description>
+    </item>
+    <item>
+      <title>Redesigned Onboarding</title>
+      <link>https://leefbrowser.site/blog/redesigned-onboarding/</link>
+      <guid isPermaLink="true">https://leefbrowser.site/blog/redesigned-onboarding/</guid>
+      <pubDate>Tue, 26 May 2026 20:44:08 +0000</pubDate>
+      <description>Faster, Friendlier, Ready — We redesigned Leef’s onboarding to make getting started faster, clearer, and less annoying. The old setup flow did its job, but it asked too much upfront and made simple things…</description>
+    </item>
+  </channel>
+</rss>

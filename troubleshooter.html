@@ -5,8 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Troubleshooter - Leef Browser</title>
-  <meta name="description" content="Use the interactive Leef Browser troubleshooter to quickly diagnose and fix issues with websites, YouTube, audio, or performance.">
-  <link rel="stylesheet" href="style.css?v=1.0.8">
+  <meta name="description" content="Use the interactive Leef Browser troubleshooter to quickly diagnose and fix issues with websites, Google search widgets, Widevine DRM, YouTube, audio, or performance.">
+  <link rel="stylesheet" href="style.css?v=1.3.1">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <style>
     .troubleshooter-section {
@@ -63,14 +63,14 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://leefbrowser.site/troubleshooter">
   <meta property="og:title" content="Troubleshooter - Leef Browser">
-  <meta property="og:description" content="Use the interactive Leef Browser troubleshooter to quickly diagnose and fix issues with websites, YouTube, audio, or performance.">
+  <meta property="og:description" content="Use the interactive Leef Browser troubleshooter to quickly diagnose and fix issues with websites, YouTube, Widevine DRM, audio, or performance.">
   <meta property="og:image" content="https://leefbrowser.site/logo.svg">
   <meta property="og:site_name" content="Leef Browser">
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Troubleshooter - Leef Browser">
-  <meta name="twitter:description" content="Use the interactive Leef Browser troubleshooter to quickly diagnose and fix issues with websites, YouTube, audio, or performance.">
+  <meta name="twitter:description" content="Use the interactive Leef Browser troubleshooter to quickly diagnose and fix issues with websites, YouTube, Widevine DRM, audio, or performance.">
   <meta name="twitter:image" content="https://leefbrowser.site/logo.svg">
 </head>
 
@@ -84,7 +84,7 @@
     <div class="nav-links">
       <a href="./">Home</a>
       <a href="docs">Docs</a>
-      <a href="https://madebyqtech.substack.com" target="_blank" rel="noopener noreferrer">Blog</a>
+      <a href="blog/">Blog</a>
       <a href="downloads" class="btn btn-primary" id="nav-download">Download</a>
     </div>
   </nav>
@@ -94,7 +94,7 @@
       <div class="troubleshooter-header">
         <div class="pill-beta" style="background: rgba(23, 179, 64, 0.1); color: var(--primary-color); border: 1px solid var(--primary-color); margin-bottom: 1rem; display: inline-block;">Diagnostic Tool</div>
         <h1>Interactive Troubleshooter</h1>
-        <p>Follow the wizard below to diagnose and resolve the most common issues you might experience in the Leef Browser.</p>
+        <p>Follow the wizard below to diagnose and resolve the most common issues you might experience in Leef Browser.</p>
       </div>
 
       <div class="troubleshooter-wrapper">
@@ -105,10 +105,10 @@
             <div class="troubleshooter-options">
               <div class="troubleshooter-btn" data-next="installation-issues">I'm having trouble downloading, installing, or updating the browser</div>
               <div class="troubleshooter-btn" data-next="site-loading">A specific website isn't loading or looks broken</div>
-              <div class="troubleshooter-btn" data-next="search-privacy">Search & Privacy troubleshooting</div>
-              <div class="troubleshooter-btn" data-next="video-issues">Video player & audio troubleshooting</div>
-              <div class="troubleshooter-btn" data-next="performance">Performance troubleshooting</div>
-              <div class="troubleshooter-btn" data-next="other-issues">Something else / Other error screens</div>
+              <div class="troubleshooter-btn" data-next="search-privacy">Search, Google calculators/dictionary, &amp; privacy settings</div>
+              <div class="troubleshooter-btn" data-next="video-issues">Video player, Netflix/Spotify DRM, &amp; audio troubleshooting</div>
+              <div class="troubleshooter-btn" data-next="performance">Performance, memory, &amp; tab hibernation troubleshooting</div>
+              <div class="troubleshooter-btn" data-next="other-issues">Something else / Crashing or visual glitches</div>
             </div>
           </div>
 
@@ -125,11 +125,12 @@
 
           <!-- Search & Privacy Step -->
           <div class="troubleshooter-step" data-step="search-privacy">
-            <div class="troubleshooter-question">What search or privacy feature are you trying to configure?</div>
+            <div class="troubleshooter-question">What search or privacy behavior are you seeing?</div>
             <div class="troubleshooter-options">
-              <div class="troubleshooter-btn" data-next="search-fallback-result">Sometimes I google something and it redirects me to DuckDuckGo</div>
-              <div class="troubleshooter-btn" data-next="setup">I want to clear my browsing data or start fresh (reset settings)</div>
+              <div class="troubleshooter-btn" data-next="google-widgets-result">Google calculators, weather, or unit converters disappeared</div>
+              <div class="troubleshooter-btn" data-next="search-fallback-result">Sometimes I Google something and it redirects me to DuckDuckGo</div>
               <div class="troubleshooter-btn" data-next="autocomplete-result">Address bar search suggestions aren't appearing as I type</div>
+              <div class="troubleshooter-btn" data-next="setup">I want to clear my browsing data or re-run first-time setup</div>
             </div>
           </div>
 
@@ -137,8 +138,9 @@
           <div class="troubleshooter-step" data-step="video-issues">
             <div class="troubleshooter-question">What kind of media issue are you experiencing?</div>
             <div class="troubleshooter-options">
-              <div class="troubleshooter-btn" data-next="youtube">YouTube or videos behave strangely</div>
-              <div class="troubleshooter-btn" data-next="audio">Music or audio stops in the background</div>
+              <div class="troubleshooter-btn" data-next="youtube">YouTube videos won't play or speed through strangely</div>
+              <div class="troubleshooter-btn" data-next="drm-result">Netflix, Spotify, or Disney+ won't play protected media</div>
+              <div class="troubleshooter-btn" data-next="audio">Music or audio stops/stutters in background tabs</div>
             </div>
           </div>
 
@@ -166,9 +168,9 @@
 
           <!-- Adblock Check Step -->
           <div class="troubleshooter-step" data-step="adblock-check">
-            <div class="troubleshooter-question">Are you using "Comprehensive" ad-blocking?</div>
+            <div class="troubleshooter-question">Are you using "Comprehensive" ad-blocking or Fingerprinting Labs?</div>
             <div class="troubleshooter-options">
-              <div class="troubleshooter-btn" data-next="site-loading-yes">Yes, it's set to Comprehensive</div>
+              <div class="troubleshooter-btn" data-next="site-loading-yes">Yes, Comprehensive blocking or Fingerprinting Protection is on</div>
               <div class="troubleshooter-btn" data-next="site-loading-no">No, I'm using Basic or None</div>
             </div>
           </div>
@@ -178,7 +180,7 @@
             <div class="troubleshooter-question">What exactly is happening on YouTube?</div>
             <div class="troubleshooter-options">
               <div class="troubleshooter-btn" data-next="youtube-blocked">The video won't play / Ad-blocker detected</div>
-              <div class="troubleshooter-btn" data-next="youtube-warp">The video is playing at crazy fast speed</div>
+              <div class="troubleshooter-btn" data-next="youtube-warp">The video is playing at 16x speed or delays starting</div>
             </div>
           </div>
 
@@ -186,8 +188,8 @@
           <div class="troubleshooter-step" data-step="audio">
             <div class="troubleshooter-question">Does it happen when you switch to another tab?</div>
             <div class="troubleshooter-options">
-              <div class="troubleshooter-btn" data-next="audio-background">Yes, it stops when I leave the tab</div>
-              <div class="troubleshooter-btn" data-next="audio-random">No, it just stops randomly</div>
+              <div class="troubleshooter-btn" data-next="audio-background">Yes, the tab suspends or pauses after a few minutes in the background</div>
+              <div class="troubleshooter-btn" data-next="audio-random">No, audio stutters or crackles during playback</div>
             </div>
           </div>
 
@@ -203,26 +205,26 @@
           <!-- Results -->
           <div class="troubleshooter-step" data-step="site-loading-yes">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Dial it back</h5>
-              <p>Comprehensive blocking can sometimes be too aggressive and break site layouts. Try switching to <strong>Basic</strong> blocking or disabling it entirely via <strong>Settings &gt; Privacy &amp; Security</strong>.</p>
-              <p style="margin-top: 1rem; font-style: italic; opacity: 0.8;">If this doesn't fix it, we're very happy to help personally! Please <a href="docs#bug-reporting">report the issue</a> so we can improve Leef.</p>
+              <h5>Suggested Solution: Dial Back Blocking or Lab Spoofing</h5>
+              <p>Comprehensive blocking (or experimental flags like <strong>Stealth User Agent</strong> and <strong>Font Masking</strong> in <strong>Leef Labs</strong>) can occasionally break strict sites. Try switching Ad &amp; Tracker Blocking to <strong>Basic</strong> via <strong>Settings &gt; Privacy &amp; Security</strong>, or clearing cookies for that site via the <strong>Globe Icon &gt; Clear Site Cookies</strong>.</p>
+              <p style="margin-top: 1rem; font-style: italic; opacity: 0.8;">If this doesn't fix it, please <a href="docs#bug-reporting">report the issue</a> so we can improve Leef.</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
 
           <div class="troubleshooter-step" data-step="site-loading-no">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Check Recovery Mode</h5>
-              <p>If the site is broken even with basic blocking, an internal component might be stuck. Try launching in <a href="docs#recovery-mode">Recovery Mode</a> and selecting <strong>Reset Window</strong> or <strong>Reset Config</strong>.</p>
-              <p style="margin-top: 1rem; font-style: italic; opacity: 0.8;">Still broken? We want to hear about it. Please <a href="docs#bug-reporting">reach out</a> and we'll help you get it sorted.</p>
+              <h5>Suggested Solution: Clear Site Cookies or Use Recovery Mode</h5>
+              <p>First try clicking the address bar <strong>Globe Icon &gt; Clear Site Cookies</strong> and refreshing. If multiple sites fail to render properly, launch <a href="docs#recovery-mode">Recovery Mode</a> (hold <strong>Shift</strong> while opening Leef) and select <strong>Reset Window</strong> or <strong>Reset Config</strong> (note: Reset Config also resets bookmarks).</p>
+              <p style="margin-top: 1rem; font-style: italic; opacity: 0.8;">Still broken? Please <a href="docs#bug-reporting">reach out</a> and we'll help you get it sorted.</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
 
           <div class="troubleshooter-step" data-step="youtube-blocked">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Disable Ad-blocking for YouTube</h5>
-              <p>YouTube has recently started aggressively blocking ad-blockers. To watch videos, you may need to disable Leef's ad-blocker entirely via <strong>Settings &gt; Privacy &amp; Security</strong>. We are working on a more permanent fix!</p>
+              <h5>Suggested Solution: Refresh Filter Lists or Switch Blocking Tier</h5>
+              <p>Go to <strong>Settings &gt; Privacy &amp; Security</strong> and click <strong>Refresh Engine &amp; Lists</strong> to pull the latest filter updates. If YouTube still blocks playback, temporarily switch Ad &amp; Tracker Blocking to <strong>Basic</strong> or <strong>None</strong>.</p>
               <p style="margin-top: 1rem; font-style: italic; opacity: 0.8;">Not working? Please <a href="docs#bug-reporting">let us know</a>. We track these changes closely to keep Leef compatible.</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
@@ -230,80 +232,89 @@
 
           <div class="troubleshooter-step" data-step="youtube-warp">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Disable "Warp Speed" Lab</h5>
-              <p>You likely enabled <strong>YouTube Warp Speed</strong> in <code>leef://labs</code>. This skips unskippable ads by playing them at 16x speed, but it can sometimes get stuck on the main video. Try toggling it off.</p>
+              <h5>Suggested Solution: Disable "YouTube Warp Speed" in Leef Labs</h5>
+              <p>You likely enabled <strong>YouTube Warp Speed</strong> in <strong>Leef Labs</strong> (accessible from the <strong>Labs</strong> button on the Leef Hub or <strong>Settings &gt; Advanced &gt; Labs</strong>). It fast-forwards unskippable ads at 16x speed, which can cause a 5&ndash;10s startup delay or affect video playback. Toggle it off and reload.</p>
+            </div>
+            <button class="troubleshooter-reset">Start over</button>
+          </div>
+
+          <div class="troubleshooter-step" data-step="drm-result">
+            <div class="troubleshooter-result">
+              <h5>Suggested Solution: Check Widevine CDM Availability &amp; Labs</h5>
+              <p>Because Leef doesn't ship proprietary blobs in its open-source installer, it automatically loads the signed Widevine DRM module from a local installation of <strong>Google Chrome</strong> or <strong>Microsoft Edge</strong> (or system Chromium on Linux). Make sure Chrome or Edge is installed on your machine, and verify that <strong>Block DRM Content</strong> is turned OFF in <strong>Settings &gt; Advanced &gt; Labs</strong>.</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
 
           <div class="troubleshooter-step" data-step="audio-background">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Disable Background Limit</h5>
-              <p>In <strong>Settings &gt; Privacy &amp; Security</strong>, make sure "Background Limit" is toggled OFF. When enabled, Leef pauses all background audio and video to save resources.</p>
-              <p style="margin-top: 1rem; font-style: italic; opacity: 0.8;">Still stopping? We're happy to investigate. Open a <a href="docs#bug-reporting">ticket</a> or email us!</p>
+              <h5>Suggested Solution: Adjust Background Activity Limits</h5>
+              <p>Open <strong>Settings &gt; Performance</strong> and toggle OFF <strong>Background activity limits</strong> (which suspends inactive tabs after 5 minutes to save memory) or raise/disable your <strong>RAM Limiter</strong> threshold.</p>
+              <p style="margin-top: 1rem; font-style: italic; opacity: 0.8;">Still stopping? Open a <a href="docs#bug-reporting">ticket</a> or email us!</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
 
           <div class="troubleshooter-step" data-step="audio-random">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Check Efficiency Mode</h5>
-              <p>Efficiency Mode throttles background tabs to 30% CPU. If your audio stream is high quality, this can cause stuttering. Try disabling Efficiency Mode in <strong>Settings &gt; Performance</strong>.</p>
-              <p style="margin-top: 1rem; font-style: italic; opacity: 0.8;">If it's still stuttering, we want to know. Help us tune our performance by <a href="docs#bug-reporting">reporting it</a>.</p>
+              <h5>Suggested Solution: Check CPU Limiter &amp; Audio Scrambler</h5>
+              <p>In <strong>Settings &gt; Performance</strong>, check that your <strong>CPU Limiter</strong> slider isn't set too low and try toggling off <strong>Efficiency Mode</strong>. If you hear slight crackling, also check <strong>Settings &gt; Advanced &gt; Labs</strong> and make sure <strong>Audio Scrambler</strong> (part of Fingerprinting Protection) is turned off.</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
 
           <div class="troubleshooter-step" data-step="performance-yes">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Enable Efficiency Mode</h5>
-              <p>If you have many tabs, <a href="docs#efficiency-mode">Efficiency Mode</a> is your best friend. It throttles background tabs to save RAM and CPU. Enable it in <strong>Settings &gt; Performance</strong>.</p>
-              <p style="margin-top: 1rem; font-style: italic; opacity: 0.8;">Browser still slow? We're happy to help you diagnose it. Please <a href="docs#bug-reporting">contact us</a>.</p>
+              <h5>Suggested Solution: Enable Efficiency Mode &amp; RAM/CPU Limiters</h5>
+              <p>Head to <strong>Settings &gt; Performance</strong> and enable <a href="docs#efficiency-mode">Efficiency Mode</a>, keep <strong>Background activity limits</strong> enabled, and set a <strong>RAM Limiter</strong> budget (up to 4000 MB) so Leef automatically freezes idle tabs before memory balloons.</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
 
           <div class="troubleshooter-step" data-step="performance-no">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Rebuild AppData</h5>
-              <p>If the browser is slow with only a few tabs, there might be corrupted data. Try the <strong>Rebuild AppData</strong> option in <a href="docs#recovery-mode">Recovery Mode</a> (hold Shift at launch).</p>
-              <p style="margin-top: 1rem; font-style: italic; opacity: 0.8;">No luck? We're very happy to help personally. Please <a href="docs#bug-reporting">open a bug report</a>.</p>
+              <h5>Suggested Solution: Check Plugins or Rebuild AppData</h5>
+              <p>If Leef feels sluggish with only a few tabs, check your active plugins in the toolbar <strong>Plugins</strong> menu, or launch <a href="docs#recovery-mode">Recovery Mode</a> (hold <strong>Shift</strong> at launch) and use <strong>Rebuild AppData</strong> for a clean slate (note: this clears all local sessions and data).</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
 
           <div class="troubleshooter-step" data-step="other-issues-visual">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Toggle Hardware Acceleration / GPU Settings</h5>
-              <p>Visual glitches, black/white windows, or flickering are usually caused by conflicts with the GPU process. Try launching Leef from your terminal/command line with the <code>--disable-gpu</code> flag. If the window displays correctly, go to <strong>Settings &gt; Performance</strong> and disable <strong>Hardware Acceleration</strong>.</p>
-              <p style="margin-top: 1rem;">Alternatively, you can launch in <a href="docs#recovery-mode">Recovery Mode</a> (hold Shift at launch) and select <strong>Reset Window Layout</strong> to reset corrupt graphic states.</p>
+              <h5>Suggested Solution: Launch with <code>--disable-gpu</code> or Reset Window</h5>
+              <p>Visual glitches, black/white windows, or flickering are typically caused by GPU driver conflicts with Chromium. Try launching Leef from your terminal with the <code>--disable-gpu</code> flag, or hold <strong>Shift</strong> at launch to open <a href="docs#recovery-mode">Recovery Mode</a> and select <strong>Reset Window</strong>.</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
 
           <div class="troubleshooter-step" data-step="other-issues-network">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Check Connection & DNS</h5>
-              <p>Network errors like <code>ERR_CONNECTION_RESET</code> are usually external. Try restarting your router or checking your firewall. See more in <a href="docs#other-issues">Other Issues</a>.</p>
-              <p style="margin-top: 1rem; font-style: italic; opacity: 0.8;">Can't connect? We're happy to help you troubleshoot. Please <a href="docs#bug-reporting">get in touch</a>.</p>
+              <h5>Suggested Solution: Check DNS over HTTPS, Proxy, &amp; Connection</h5>
+              <p>Network errors like <code>ERR_CONNECTION_RESET</code> are usually external, or caused by ISP conflicts with custom DNS/proxy settings. Check <strong>DNS over HTTPS</strong> and <strong>Proxy Settings</strong> under <strong>Settings &gt; Advanced</strong>. See more in <a href="docs#other-issues">Other Common Issues</a>.</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
 
           <div class="troubleshooter-step" data-step="recovery-mode-result">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Use Recovery Mode</h5>
-              <p>For persistent crashes or startup failures, <a href="docs#recovery-mode">Recovery Mode</a> is the best tool to reset your configuration without losing data.</p>
-              <p style="margin-top: 1rem; font-style: italic; opacity: 0.8;">Still crashing? We're very happy to help you fix it! Please <a href="docs#bug-reporting">report the crash</a>.</p>
+              <h5>Suggested Solution: Launch Recovery Mode</h5>
+              <p>Hold <strong>Shift</strong> while opening Leef (or launch with <code>--recovery</code>) to open <a href="docs#recovery-mode">Recovery Mode</a>. From there you can reset window bounds, save a scrubbed diagnostic log (<code>leef-diagnostic.txt</code>), reset config, or rebuild AppData.</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
 
           <div class="troubleshooter-step" data-step="setup">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Reset & Re-run Setup</h5>
-              <p>You can re-trigger the first-launch experience or clear all local browsing data at any time by going to <strong>Settings &gt; Privacy &amp; Security</strong> and using the <strong>Re-run Setup Wizard</strong> or <strong>Clear Browser Data</strong> buttons.</p>
-              <p style="margin-top: 1rem; font-style: italic; opacity: 0.8;">Need a deep clean? You can also launch in <a href="docs#recovery-mode">Recovery Mode</a> (Hold Shift at launch) and select <strong>rebuild appdata</strong>.</p>
+              <h5>Suggested Solution: Clear Data or Redo First-Time Setup</h5>
+              <p>Go to <strong>Settings &gt; Privacy &amp; Security</strong> and click <strong>Clear Data Now</strong> (to wipe history, cookies, and cache) or <strong>Redo First-Time Setup</strong> to walk through the onboarding wizard again.</p>
+            </div>
+            <button class="troubleshooter-reset">Start over</button>
+          </div>
+
+          <div class="troubleshooter-step" data-step="google-widgets-result">
+            <div class="troubleshooter-result">
+              <h5>Suggested Solution: Switch AI Blocker to "Visual Hide" or Enable Native Dictionary</h5>
+              <p>By default, Leef uses <strong>Deep Block</strong> (<code>&amp;udm=14</code> Web mode) so Google never generates AI Overviews on its servers—which also strips Google's interactive calculator and weather widgets. To keep Google search widgets while still hiding AI Overviews, switch <strong>Google AI Overview Blocker</strong> to <strong>Visual Hide</strong> in <strong>Settings &gt; Browsing</strong>. For word definitions, keep <strong>Native Dictionary Card</strong> toggled ON!</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
@@ -311,15 +322,15 @@
           <div class="troubleshooter-step" data-step="updater-fail-result">
             <div class="troubleshooter-result">
               <h5>Suggested Solution: Download Direct Update</h5>
-              <p>If the in-app automatic updater fails to download or apply a new version, you can always download and run the latest installer directly from the official <a href="https://github.com/git-QTech/leef/releases">Leef GitHub Releases page</a>.</p>
+              <p>Leef includes a built-in self-updater on Windows and macOS (v1.3.0+). If an automatic update fails or you are running the Linux AppImage, download the latest release directly from our <a href="downloads">Downloads page</a> or <a href="https://github.com/git-QTech/leef/releases">GitHub Releases</a>.</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
 
           <div class="troubleshooter-step" data-step="already-open-result">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Use OS-Native Version</h5>
-              <p>This error is a known bug that occurs when trying to run the Windows version of Leef via compatibility/emulation layers (like Wine or Proton) on macOS or Linux. Please make sure you have downloaded and installed the correct native build built for your specific operating system (e.g. macOS <code>.dmg</code>/<code>.pkg</code> or Linux package).</p>
+              <h5>Suggested Solution: Close Background Process or Use OS-Native Build</h5>
+              <p>Make sure all Leef windows are closed (check Task Manager / Activity Monitor for lingering Leef processes). Also ensure you aren't running the Windows <code>.exe</code> through Wine/Proton on macOS or Linux—download the native macOS Universal <code>.dmg</code> or Linux <code>.AppImage</code> instead.</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
@@ -327,39 +338,39 @@
           <div class="troubleshooter-step" data-step="smartscreen-result">
             <div class="troubleshooter-result">
               <h5>Suggested Solution: Bypass Windows SmartScreen</h5>
-              <p>Because Leef is a newly released, open-source project, Windows Defender SmartScreen might display a message saying "Windows protected your PC". To finish installation, click the <strong>More Info</strong> link on that screen, and then select the <strong>Run Anyway</strong> button that appears.</p>
+              <p>Because Leef is a CC0 open-source project and does not pay corporate certificate authorities, Windows Defender SmartScreen may display "Windows protected your PC". Click <strong>More Info</strong> and then <strong>Run Anyway</strong>. You can verify the binary's cryptographic checksum first via our <a href="docs#installation">Verification guide</a>.</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
 
           <div class="troubleshooter-step" data-step="gatekeeper-result">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Allow Installation in macOS Settings</h5>
-              <p>To open Leef on macOS for the first time, you must right-click (or Control-click) the application icon and select <strong>Open</strong> from the context menu. If you double-clicked it and got blocked by Gatekeeper, open the macOS <strong>System Settings</strong> app, navigate to <strong>Privacy & Security</strong>, scroll down to the Security section, and click the button to allow Leef to open.</p>
+              <h5>Suggested Solution: Allow Open in macOS Gatekeeper</h5>
+              <p>On first launch, right-click (or Control-click) <strong>Leef Browser</strong> in your <strong>Applications</strong> folder and choose <strong>Open</strong>. If macOS still blocks it, open <strong>System Settings &gt; Privacy &amp; Security</strong>, scroll down to Security, and click <strong>Open Anyway</strong>. Once installed, Leef's native macOS self-updater (v1.3.0+) handles future updates automatically without Gatekeeper prompts.</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
 
           <div class="troubleshooter-step" data-step="autocomplete-result">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Enable Live Autocomplete</h5>
-              <p>To maximize your privacy, Leef disables search queries autocomplete by default so that nothing is sent to search engines as you type. If you prefer live search suggestions, you can turn this option on by going to <strong>Settings &gt; Privacy &amp; Security</strong> and toggling ON the <strong>Live Autocomplete</strong> setting.</p>
+              <h5>Suggested Solution: Enable Live Autocomplete Suggestions</h5>
+              <p>To protect your privacy, Leef disables live search suggestions by default so your keystrokes aren't sent to external APIs while typing. You can turn live suggestions on anytime in <strong>Settings &gt; Browsing</strong> (or <strong>Settings &gt; Privacy &amp; Security</strong>) by toggling ON <strong>Live Autocomplete Suggestions</strong>.</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
 
           <div class="troubleshooter-step" data-step="ssl-clock-result">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Check System Date & Time</h5>
-              <p>Chromium requires highly accurate system time to establish secure HTTPS connections. If your computer's system clock is off by even a few minutes, security handshakes will fail and show certificate warnings. Go to your operating system's settings and verify that your date, time, and timezone are set to synchronize automatically.</p>
+              <h5>Suggested Solution: Check System Date &amp; Time</h5>
+              <p>Chromium requires accurate system time to establish secure HTTPS connections. Verify that your operating system's date, time, and timezone are set to synchronize automatically.</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
 
           <div class="troubleshooter-step" data-step="search-fallback-result">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Automatic Search Engine Fallback</h5>
-              <p>This is expected behavior! Google is currently changing their search engine frequently, so some things may break with certain searches. To ensure you can always find what you're looking for, if a Google search fails, Leef automatically falls back to DuckDuckGo.</p>
+              <h5>Suggested Solution: Search Engine Safe Mode Fallback</h5>
+              <p>This is expected crash protection! When Google changes its search scripts in ways that conflict with AI Overview filtering and cause a renderer crash, Leef's <strong>Search Engine Safe Mode</strong> automatically reloads your query on DuckDuckGo so you never get stuck in a crash loop.</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
@@ -404,7 +415,7 @@
           <ul class="footer-list">
             <li><a href="https://bsky.app/profile/leefbrowser.bsky.social">Leef on Bluesky</a></li>
             <li><a href="https://bsky.app/profile/qtech.bsky.social">QTech on Bluesky</a></li>
-            <li><a href="https://madebyqtech.substack.com" target="_blank">Blog</a></li>
+            <li><a href="blog/">Blog</a></li>
             <li><a href="docs#bug-reporting">Report a Bug</a></li>
             <li><a href="https://github.com/git-QTech/leef/issues">Contribute</a></li>
           </ul>
@@ -415,7 +426,7 @@
           <ul class="footer-list">
             <li><a href="privacy">Privacy Policy</a></li>
             <li><a href="security">Security Policy</a></li>
-            <li><a href="codebase-policy">Codebase & Fork Policy</a></li>
+            <li><a href="codebase-policy">Codebase &amp; Fork Policy</a></li>
             <li><a href="licensing">Licensing</a></li>
           </ul>
         </div>
@@ -464,6 +475,7 @@
       }
     }
   </script>
+  <script src="troubleshooter-i18n.js?v=1.0.0"></script>
 </body>
 
 </html>

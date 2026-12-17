@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPC Domain Directory — Leef Browser</title>
+  <meta name="description"
+    content="Explore Leef Browser's Global Privacy Control (GPC) directory: manually verified websites, verification reasons, privacy caveats, and non-compliant blocklisted domains.">
+  <link rel="stylesheet" href="style.css?v=1.3.2">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="canonical" href="https://leefbrowser.site/gpc-list">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://leefbrowser.site/gpc-list">
+  <meta property="og:title" content="GPC Verification &amp; Blocklist Directory — Leef Browser">
+  <meta property="og:description"
+    content="Browse websites audited for Global Privacy Control (GPC) compliance by Leef Browser, complete with verification reasons, privacy caveats, and one-click error reporting.">
+  <meta property="og:image" content="https://leefbrowser.site/logo.svg">
+  <meta property="og:site_name" content="Leef Browser">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="GPC Verification &amp; Blocklist Directory — Leef Browser">
+  <meta property="twitter:description"
+    content="Browse websites audited for Global Privacy Control (GPC) compliance by Leef Browser, complete with verification reasons and privacy caveats.">
+  <meta name="twitter:image" content="https://leefbrowser.site/logo.svg">
+</head>
+
+<body class="docs-page">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="navbar">
+    <a href="./" class="brand">
+      <img src="logo.svg" alt="Leef Logo" width="32" height="32">
+      Leef
+    </a>
+    <div class="nav-links">
+      <a href="./">Home</a>
+      <a href="docs">Docs</a>
+      <a href="blog/">Blog</a>
+      <a href="downloads" class="btn btn-primary" id="nav-download">Download</a>
+    </div>
+  </nav>
+
+  <header class="blog-hero">
+    <div class="container">
+      <div class="pill-beta">Global Privacy Control</div>
+      <h1>GPC Domain Directory</h1>
+      <p>Inspect every website in Leef Browser's live Global Privacy Control database—complete with verification reasons, safety caveats, and non-compliant domains. Spotted an error or a policy change? Click <strong>Report Error / Change</strong> beside any website to send a pre-filled email.</p>
+      <div class="blog-hero-actions">
+        <a href="docs#gpc" class="blog-action-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          How GPC Works in Leef
+        </a>
+        <a href="https://gist.githubusercontent.com/Zexerif/b45362241d75f03e84900719470bc961/raw/manualapproval" target="_blank" rel="noopener noreferrer" class="blog-action-pill">
+          Verified Gist Source &#8599;
+        </a>
+        <a href="https://gist.githubusercontent.com/Zexerif/cff8fb4f9cebc0bec205b2b2a37f73dc/raw/gistfile1.txt" target="_blank" rel="noopener noreferrer" class="blog-action-pill">
+          Blocklist Gist Source &#8599;
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container gpc-dir-main">
+    <!-- Search & Filter Controls -->
+    <section class="gpc-controls-card" aria-label="Filter GPC directory">
+      <div class="gpc-search-row">
+        <div class="gpc-search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="gpc-search-input" class="gpc-search-input" placeholder="Search domain, reason, or caveat (e.g. proton.me, youtube, github, amazon)..." autocomplete="off">
+        </div>
+      </div>
+
+      <div class="gpc-filter-row">
+        <div class="gpc-filter-tabs" role="tablist" aria-label="List category filter">
+          <button type="button" class="gpc-filter-btn active" data-filter="all">
+            All Listed Sites <span class="gpc-count-pill" id="count-all">0</span>
+          </button>
+          <button type="button" class="gpc-filter-btn" data-filter="verified">
+            Manually Verified <span class="gpc-count-pill" id="count-verified">0</span>
+          </button>
+          <button type="button" class="gpc-filter-btn" data-filter="blocked">
+            No GPC Support (Blocklist) <span class="gpc-count-pill" id="count-blocked">0</span>
+          </button>
+        </div>
+
+        <div class="gpc-sync-status" id="gpc-sync-status">
+          <span class="gpc-sync-dot"></span>
+          <span>Synced with Leef GPC Gists</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Domain List -->
+    <section aria-live="polite">
+      <div id="gpc-list-container" class="gpc-list-grid"></div>
+    </section>
+
+    <!-- Custom Website Submission / Correction Box -->
+    <section class="gpc-submit-banner" aria-labelledby="submit-site-heading">
+      <div>
+        <h3 id="submit-site-heading">Did a site change its policy, or is one missing?</h3>
+        <p>Privacy policies evolve constantly. Enter any website domain below and click <strong>Report via Email</strong>—it opens your email client pre-addressed to <code>contact.qtech@proton.me</code> with that website pre-filled in the subject line.</p>
+      </div>
+      <form id="gpc-custom-report-form" class="gpc-submit-form">
+        <input type="text" id="gpc-custom-domain" class="gpc-submit-input" placeholder="e.g. example.com" aria-label="Website domain to report" autocomplete="off">
+        <button type="submit" class="btn btn-primary" style="border: none; cursor: pointer;">
+          Report via Email
+        </button>
+      </form>
+    </section>
+
+    <!-- Full Reference Legend -->
+    <section class="gpc-legend-section" id="criteria-reference">
+      <h2>Verification Criteria &amp; Caveat Reference</h2>
+      <p style="color: #4a4a4a; max-width: 760px;">Note: Websites that host their own standard <code>/.well-known/gpc.json</code> file are automatically marked <strong>Self-Verified</strong> in Leef Browser even if they don't appear in the manual list above. Below are the exact codes used in Leef's manual audit database:</p>
+
+      <div class="gpc-legend-grid">
+        <div class="gpc-legend-card">
+          <h3>Verification Reasons (1&ndash;5)</h3>
+          <ul class="gpc-legend-list" id="legend-reasons"></ul>
+        </div>
+
+        <div class="gpc-legend-card">
+          <h3>Safety Caveats (1&ndash;12)</h3>
+          <ul class="gpc-legend-list" id="legend-caveats"></ul>
+        </div>
+      </div>
+
+      <div class="docs-notice" style="margin-top: 2rem;">
+        <strong>Informational Disclaimer</strong>
+        <p>Manual GPC verification statuses and blocklist entries reflect our best-effort research at the time of review and may become outdated as companies update their privacy policies. These indicators are provided for informational transparency and are not legal advice—always verify a website's current privacy policy directly.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <div class="brand-footer">
+            <img src="logo.svg" alt="Leef Logo" width="24" height="24">
+            Leef
+          </div>
+          <p class="footer-tagline">Fast, clean, open-source browsing.<br>No AI. No slop. Built by QTech.</p>
+        </div>
+
+        <div class="footer-links-col">
+          <div class="footer-heading">Project</div>
+          <ul class="footer-list">
+            <li><a href="https://github.com/git-QTech/leef">GitHub</a></li>
+            <li><a href="downloads">Downloads</a></li>
+            <li><a href="docs">Documentation</a></li>
+            <li><a href="troubleshooter">Troubleshooter</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <div class="footer-heading">Community</div>
+          <ul class="footer-list">
+            <li><a href="https://bsky.app/profile/leefbrowser.bsky.social">Leef on Bluesky</a></li>
+            <li><a href="https://bsky.app/profile/qtech.bsky.social">QTech on Bluesky</a></li>
+            <li><a href="blog/">Blog</a></li>
+            <li><a href="docs#bug-reporting">Report a Bug</a></li>
+            <li><a href="https://github.com/git-QTech/leef/issues">Contribute</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <div class="footer-heading">Legal</div>
+          <ul class="footer-list">
+            <li><a href="privacy">Privacy Policy</a></li>
+            <li><a href="security">Security Policy</a></li>
+            <li><a href="codebase-policy">Codebase &amp; Fork Policy</a></li>
+            <li><a href="licensing">Licensing</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-left">
+          &copy; 2026 QTech &bull; Proudly Made in Canada 🇨🇦 &bull; Leef Browser is CC0 public domain
+        </div>
+        <div class="footer-bottom-right">
+          <span class="license-pill">CC0 1.0 — Leef Browser</span>
+          <span class="license-pill" style="margin-left: 0.5rem;">&copy; All Rights Reserved — This Site</span>
+        </div>
+      </div>
+      <p style="font-size: 0.72rem; opacity: 0.45; text-align: center; margin-top: 1.5rem; line-height: 1.5;">* Leef Browser
+        itself sends zero telemetry. As a Chromium-based browser, some engine-level signals (e.g. safe-browsing checks)
+        may reach Google. We strip what we can but cannot control the underlying Chromium engine.</p>
+    </div>
+  </footer>
+
+  <script src="script.js?v=1.2.3"></script>
+  <script>
+    (() => {
+      const SUPPORT_EMAIL = 'contact.qtech@proton.me';
+      const VERIFIED_GIST_URL = 'https://gist.githubusercontent.com/Zexerif/b45362241d75f03e84900719470bc961/raw/manualapproval';
+      const BLOCKLIST_GIST_URL = 'https://gist.githubusercontent.com/Zexerif/cff8fb4f9cebc0bec205b2b2a37f73dc/raw/gistfile1.txt';
+
+      // Built-in fallback snapshot so the directory renders immediately even offline
+      const FALLBACK_VERIFIED = [
+        'proton.me,5',
+        'signal.org,4',
+        'tumblr.com,5',
+        'gravatar.com,5',
+        'github.*,1,5',
+        'chatgpt.*,1,6',
+        'thewaltdisneycompany.*,1,6',
+        'disneyplus.*,1,6',
+        'disney.*,1,6',
+        'adamsdrafting.com,2',
+        'facebook.com,1,1,7,8',
+        'riotgames.com,1,4,5',
+        'youtube.com,1,1,5,9',
+        '*.google.*,1,1,3,7',
+        'claude.ai,1,6',
+        'anthropic.*,1'
+      ];
+
+      const FALLBACK_BLOCKLIST = [
+        'amazon.*',
+        'netflix.*',
+        'twitter.*',
+        'x.com',
+        'tiktok.*',
+        'reddit.*',
+        'microsoft.*',
+        'linkedin.*',
+        'apple.*',
+        'whitehouse.*',
+        'mega.nz',
+        'chatgpt.*',
+        'primevideo.*',
+        'bsky.app',
+        'kalshi.*',
+        'sephora.*',
+        'ae.com',
+        'ford.com',
+        'gm.*',
+        'temu.*',
+        'aliexpress.*',
+        'uniqlo.*',
+        'alibaba.*',
+        'fbi.gov',
+        'xbox.*',
+        'ebay.*',
+        'palantir.*',
+        'twitch.tv',
+        '*.wikipedia.*',
+        '*.wikimedia.*',
+        'wiktionary.*',
+        '*.playstation.*'
+      ];
+
+      // Exact Verification Reasons from Leef Browser v1.3.0
+      const REASONS = {
+        1: {
+          short: 'Privacy Policy Commitment',
+          full: "This website's privacy policy explicitly states that it respects GPC as a valid opt-out request."
+        },
+        2: {
+          short: 'Public or Direct Statement',
+          full: 'Stated publicly, or in correspondence with journalists or the Leef team, that it respects the GPC signal.'
+        },
+        3: {
+          short: 'Technical Audit by Leef',
+          full: 'Technically audited by the Leef team and confirmed to comply with GPC standards.'
+        },
+        4: {
+          short: 'Privacy-Respecting Framework',
+          full: 'Utilizes a known privacy-respecting architecture or framework that honors GPC globally.'
+        },
+        5: {
+          short: 'Verified Privacy-First Network',
+          full: 'Part of a verified network of privacy-first domains.'
+        }
+      };
+
+      // Exact Safety Caveats (1–12) from Leef Browser v1.3.0
+      const CAVEATS = {
+        1: {
+          short: 'Internal Data Use',
+          full: 'Even though GPC signals are respected, this site may still use your data internally for analytics, retention, or internal research.'
+        },
+        2: {
+          short: 'Unverified / Jurisdictional Enforcement',
+          full: 'Technically claims GPC compliance, but there is no hard independent evidence of strict enforcement, or compliance may vary by legal jurisdiction.'
+        },
+        3: {
+          short: 'Sub-Service / Embed Exceptions',
+          full: 'The main site supports GPC, but some embedded elements or sub-services on the site may not honor it.'
+        },
+        4: {
+          short: 'Unaudited Desktop Software',
+          full: 'The website supports GPC, but downloadable desktop apps or launchers from this company are not audited by Leef.'
+        },
+        5: {
+          short: 'Outside Investor / Parent Ownership',
+          full: 'Owned or backed by a larger parent or outside investor (e.g., Tencent, BlackRock, Amazon, Google, Microsoft) that may follow different privacy rules.'
+        },
+        6: {
+          short: 'Legal Gray Area / AI Data Use',
+          full: 'May process user inputs under legal gray areas despite GPC headers (for example, AI chatbots retaining or using conversation inputs).'
+        },
+        7: {
+          short: 'Region-Limited Compliance',
+          full: 'GPC compliance is geographically restricted to specific states or regions and may not be honored globally.'
+        },
+        8: {
+          short: 'Bare-Minimum Privacy Track Record',
+          full: 'Operated by an organization with a history of meeting only the bare minimum regulatory requirements for user privacy.'
+        },
+        9: {
+          short: 'Parent Company Regional Restriction',
+          full: 'Operated by a parent company that restricts GPC compliance to specific regions or states depending on your location.'
+        },
+        10: {
+          short: 'Third-Party Identity Verification',
+          full: 'Requires identity verification through a third-party vendor that may operate under different privacy standards.'
+        },
+        11: {
+          short: 'DNT-Only Public Statement',
+          full: 'Publicly supports Do Not Track (DNT) but has not made explicit statements regarding Global Privacy Control (GPC).'
+        },
+        12: {
+          short: 'Explicit Opt-In Override',
+          full: 'Explicitly opting in to data sharing or selling on the site overrides your browser GPC signal.'
+        }
+      };
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function parseGistArray(text) {
+        try {
+          const parsed = JSON.parse(text);
+          if (Array.isArray(parsed)) return parsed;
+        } catch (err) {
+          const matches = [...text.matchAll(/"([^"]+)"/g)].map(m => m[1].trim());
+          if (matches.length > 0) return matches;
+          return text.split('\n').map(l => l.trim()).filter(l => l.length > 0 && !l.startsWith('#'));
+        }
+        return [];
+      }
+
+      function parseVerifiedItem(raw) {
+        if (typeof raw === 'object' && raw !== null && raw.rule) {
+          const caveats = Array.isArray(raw.caveats)
+            ? raw.caveats.map(n => parseInt(n, 10) || 0).filter(n => n > 0)
+            : (parseInt(raw.caveat, 10) > 0 ? [parseInt(raw.caveat, 10)] : []);
+          return {
+            domain: String(raw.rule).trim().toLowerCase(),
+            status: 'verified',
+            reason: parseInt(raw.reason, 10) || 0,
+            caveats: caveats.slice(0, 4)
+          };
+        }
+        const parts = String(raw).trim().toLowerCase().split(',');
+        const domain = (parts[0] || '').trim();
+        const reason = parseInt(parts[1], 10) || 0;
+        const caveats = parts
+          .slice(2)
+          .map(p => parseInt(p.trim(), 10) || 0)
+          .filter(n => n > 0)
+          .slice(0, 4);
+        return { domain, status: 'verified', reason, caveats };
+      }
+
+      function buildMailtoUrl(domain, currentStatusLabel) {
+        const cleanDomain = (domain || '').trim() || '[Website Domain]';
+        const subject = `GPC List Correction: ${cleanDomain}`;
+        const bodyLines = [
+          'Hi QTech / Leef Team,',
+          '',
+          "I'd like to report an error or policy update on the Leef GPC Domain Directory:",
+          '',
+          `Website: ${cleanDomain}`,
+          `Currently Listed As: ${currentStatusLabel || 'Not listed / Needs update'}`,
+          '',
+          'What changed or looks inaccurate:',
+          '[Please describe what changed, or paste a link to their privacy policy or /.well-known/gpc.json]',
+          ''
+        ];
+        return `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+      }
+
+      function describeWildcard(domain) {
+        if (domain.startsWith('*.') && domain.endsWith('.*')) {
+          const core = domain.slice(2, -2);
+          return `Matches subdomains & regional TLDs (e.g. www.${core}.com, ${core}.org)`;
+        }
+        if (domain.startsWith('*.')) {
+          const core = domain.slice(2);
+          return `Matches ${core} and all subdomains`;
+        }
+        if (domain.endsWith('.*')) {
+          const core = domain.slice(0, -2);
+          return `Matches all regional TLDs (e.g. ${core}.com, ${core}.ca, ${core}.co.uk)`;
+        }
+        return '';
+      }
+
+      function buildEntries(rawVerified, rawBlocklist) {
+        const verifiedMap = new Map();
+        rawVerified.forEach(item => {
+          const parsed = parseVerifiedItem(item);
+          if (parsed.domain) verifiedMap.set(parsed.domain, parsed);
+        });
+
+        // In Leef Browser (_updateGPCStatus), Manually Verified takes priority over the blocklist
+        const blockSet = new Set();
+        rawBlocklist.forEach(item => {
+          const domain = String(item).trim().toLowerCase();
+          if (domain && !verifiedMap.has(domain)) {
+            blockSet.add(domain);
+          }
+        });
+
+        const verifiedEntries = [...verifiedMap.values()].sort((a, b) =>
+          a.domain.replace(/^\*\./, '').localeCompare(b.domain.replace(/^\*\./, ''))
+        );
+        const blockedEntries = [...blockSet]
+          .sort((a, b) => a.replace(/^\*\./, '').localeCompare(b.replace(/^\*\./, '')))
+          .map(domain => ({ domain, status: 'blocked', reason: 0, caveats: [] }));
+
+        return [...verifiedEntries, ...blockedEntries];
+      }
+
+      let allEntries = buildEntries(FALLBACK_VERIFIED, FALLBACK_BLOCKLIST);
+      let activeFilter = 'all';
+      let searchQuery = '';
+
+      const containerEl = document.getElementById('gpc-list-container');
+      const searchInput = document.getElementById('gpc-search-input');
+      const countAllEl = document.getElementById('count-all');
+      const countVerifiedEl = document.getElementById('count-verified');
+      const countBlockedEl = document.getElementById('count-blocked');
+      const syncStatusEl = document.getElementById('gpc-sync-status');
+
+      const MAIL_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>`;
+
+      function renderCounts() {
+        const vCount = allEntries.filter(e => e.status === 'verified').length;
+        const bCount = allEntries.filter(e => e.status === 'blocked').length;
+        if (countAllEl) countAllEl.textContent = String(allEntries.length);
+        if (countVerifiedEl) countVerifiedEl.textContent = String(vCount);
+        if (countBlockedEl) countBlockedEl.textContent = String(bCount);
+      }
+
+      function renderLegends() {
+        const rList = document.getElementById('legend-reasons');
+        const cList = document.getElementById('legend-caveats');
+        if (rList) {
+          rList.innerHTML = Object.entries(REASONS)
+            .map(([num, r]) => `<li><span class="gpc-legend-code">R${num}</span><strong>${escapeHtml(r.short)}:</strong> ${escapeHtml(r.full)}</li>`)
+            .join('');
+        }
+        if (cList) {
+          cList.innerHTML = Object.entries(CAVEATS)
+            .map(([num, c]) => `<li><span class="gpc-legend-code amber">C${num}</span><strong>${escapeHtml(c.short)}:</strong> ${escapeHtml(c.full)}</li>`)
+            .join('');
+        }
+      }
+
+      function renderList() {
+        if (!containerEl) return;
+        const q = searchQuery.trim().toLowerCase();
+
+        const filtered = allEntries.filter(entry => {
+          if (activeFilter !== 'all' && entry.status !== activeFilter) return false;
+          if (!q) return true;
+
+          const reasonInfo = REASONS[entry.reason];
+          const caveatTexts = entry.caveats.map(c => CAVEATS[c] ? `${CAVEATS[c].short} ${CAVEATS[c].full}` : '').join(' ');
+          const haystack = [
+            entry.domain,
+            entry.status === 'verified' ? 'manually verified compliant' : 'no gpc support blocklist non-compliant',
+            reasonInfo ? `${reasonInfo.short} ${reasonInfo.full}` : '',
+            caveatTexts
+          ].join(' ').toLowerCase();
+
+          return haystack.includes(q);
+        });
+
+        if (filtered.length === 0) {
+          const suggestedDomain = q.replace(/[^a-z0-9.*-]/g, '') || '';
+          const mailHref = buildMailtoUrl(suggestedDomain || q, 'Not currently listed in directory');
+          containerEl.innerHTML = `
+            <div class="docs-card" style="margin: 0; text-align: center;">
+              <h4 style="justify-content: center;">No matching domains found${q ? ` for "${escapeHtml(q)}"` : ''}</h4>
+              <p style="margin-bottom: 1.25rem; color: #555;">Remember that any website hosting its own <code>/.well-known/gpc.json</code> file is automatically verified live inside Leef Browser. Think this site belongs on our manual verification or non-compliant list?</p>
+              <a href="${escapeHtml(mailHref)}" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+                Submit "${escapeHtml(suggestedDomain || 'This Website')}" via Email
+              </a>
+            </div>
+          `;
+          return;
+        }
+
+        containerEl.innerHTML = filtered.map(entry => {
+          const wildcardHint = describeWildcard(entry.domain);
+          const wildcardHtml = wildcardHint ? `<span class="gpc-wildcard-note">${escapeHtml(wildcardHint)}</span>` : '';
+
+          if (entry.status === 'verified') {
+            const hasCaveats = entry.caveats.length > 0;
+            const cardClass = hasCaveats ? 'is-verified-caveat' : 'is-verified-clean';
+            const badgeClass = hasCaveats ? 'verified-caveat' : 'verified-clean';
+            const badgeLabel = hasCaveats ? 'Verified (With Caveats)' : 'Manually Verified';
+            const reasonObj = REASONS[entry.reason];
+            const reasonHtml = reasonObj
+              ? `<div class="gpc-reason-box"><span class="gpc-reason-tag">Reason ${entry.reason}: ${escapeHtml(reasonObj.short)}</span>${escapeHtml(reasonObj.full)}</div>`
+              : `<div class="gpc-reason-box"><span class="gpc-reason-tag">Manually Verified</span>Audited and added to the Leef GPC trustlist.</div>`;
+
+            const caveatsHtml = hasCaveats
+              ? `<div class="gpc-caveat-list">${entry.caveats.map(cNum => {
+                  const cObj = CAVEATS[cNum];
+                  if (!cObj) return '';
+                  return `<div class="gpc-caveat-item"><strong>Caveat ${cNum} (${escapeHtml(cObj.short)}):</strong> ${escapeHtml(cObj.full)}</div>`;
+                }).join('')}</div>`
+              : `<div class="gpc-no-caveat-note">&#10003; No privacy caveats recorded for this domain.</div>`;
+
+            const statusSummary = `Manually Verified (Reason ${entry.reason || 'N/A'}${hasCaveats ? ` | Caveats: ${entry.caveats.join(', ')}` : ' | No caveats'})`;
+            const mailHref = buildMailtoUrl(entry.domain, statusSummary);
+
+            return `
+              <article class="gpc-entry-card ${cardClass}">
+                <div class="gpc-domain-col">
+                  <div class="gpc-domain-name">${escapeHtml(entry.domain)}</div>
+                  <span class="gpc-status-badge ${badgeClass}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                    ${badgeLabel}
+                  </span>
+                  ${wildcardHtml}
+                </div>
+                <div class="gpc-details-col">
+                  ${reasonHtml}
+                  ${caveatsHtml}
+                </div>
+                <div class="gpc-action-col">
+                  <a href="${escapeHtml(mailHref)}" class="gpc-report-btn" title="Report an error or policy update for ${escapeHtml(entry.domain)}">
+                    ${MAIL_ICON_SVG}
+                    Report Error / Change
+                  </a>
+                </div>
+              </article>
+            `;
+          }
+
+          // Blocklist entry
+          const mailHref = buildMailtoUrl(entry.domain, 'No GPC Support (Non-Compliant Blocklist)');
+          return `
+            <article class="gpc-entry-card is-blocked">
+              <div class="gpc-domain-col">
+                <div class="gpc-domain-name">${escapeHtml(entry.domain)}</div>
+                <span class="gpc-status-badge blocked">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                  No GPC Support
+                </span>
+                ${wildcardHtml}
+              </div>
+              <div class="gpc-details-col">
+                <div class="gpc-reason-box">
+                  <span class="gpc-reason-tag blocked-tag">Non-Compliant</span>
+                  Identified as not honoring Global Privacy Control signals (missing <code>/.well-known/gpc.json</code> and no verified GPC opt-out commitment). Leef displays a red <strong>No GPC Support</strong> indicator on this domain.
+                </div>
+              </div>
+              <div class="gpc-action-col">
+                <a href="${escapeHtml(mailHref)}" class="gpc-report-btn" title="Report an error or policy update for ${escapeHtml(entry.domain)}">
+                  ${MAIL_ICON_SVG}
+                  Report Error / Change
+                </a>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // Bind Filter Tabs
+      document.querySelectorAll('.gpc-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.gpc-filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.getAttribute('data-filter') || 'all';
+          renderList();
+        });
+      });
+
+      // Bind Live Search
+      if (searchInput) {
+        searchInput.addEventListener('input', () => {
+          searchQuery = searchInput.value || '';
+          renderList();
+        });
+      }
+
+      // Bind Custom Website Report Form
+      const customForm = document.getElementById('gpc-custom-report-form');
+      const customInput = document.getElementById('gpc-custom-domain');
+      if (customForm && customInput) {
+        customForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          let domain = customInput.value.trim();
+          try {
+            if (domain.includes('://')) domain = new URL(domain).hostname;
+          } catch (err) {}
+          const existing = allEntries.find(item => item.domain === domain.toLowerCase());
+          const statusLabel = existing
+            ? (existing.status === 'verified' ? `Manually Verified (Reason ${existing.reason})` : 'No GPC Support (Blocklist)')
+            : 'New submission / Policy update';
+          window.location.href = buildMailtoUrl(domain || '[Website Domain]', statusLabel);
+        });
+      }
+
+      // Initial synchronous render using built-in snapshot
+      if (window.location.hash === '#blocked' || window.location.hash === '#verified') {
+        activeFilter = window.location.hash.slice(1);
+        document.querySelectorAll('.gpc-filter-btn').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-filter') === activeFilter);
+        });
+      }
+      renderLegends();
+      renderCounts();
+      renderList();
+
+      // Live fetch from official Gists so updates appear automatically without site redeploys
+      Promise.all([
+        fetch(VERIFIED_GIST_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : null),
+        fetch(BLOCKLIST_GIST_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : null)
+      ]).then(([vText, bText]) => {
+        const liveVerified = vText ? parseGistArray(vText) : FALLBACK_VERIFIED;
+        const liveBlocklist = bText ? parseGistArray(bText) : FALLBACK_BLOCKLIST;
+        if (liveVerified.length > 0 || liveBlocklist.length > 0) {
+          allEntries = buildEntries(
+            liveVerified.length > 0 ? liveVerified : FALLBACK_VERIFIED,
+            liveBlocklist.length > 0 ? liveBlocklist : FALLBACK_BLOCKLIST
+          );
+          renderCounts();
+          renderList();
+          if (syncStatusEl && (vText || bText)) {
+            syncStatusEl.innerHTML = '<span class="gpc-sync-dot"></span><span>Live synced with official GitHub Gists</span>';
+          }
+        }
+      }).catch(() => {
+        // Keep built-in snapshot silently if offline
+      });
+    })();
+  </script>
+</body>
+
+</html>

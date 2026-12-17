@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Documentation - Leef Browser</title>
   <meta name="description"
-    content="Learn how to get the most out of Leef Browser. Detailed guides on privacy tools, efficiency mode, and AI-blocking features.">
-  <link rel="stylesheet" href="style.css?v=1.2.1">
+    content="Official documentation for Leef Browser (v1.3+). Guides on tiered AI Overview blocking, privacy & GPC tools, the curated Plugin Store, Leef News & Live Sports, CPU/RAM limiters, and troubleshooting.">
+  <link rel="stylesheet" href="style.css?v=1.3.1">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <!-- Canonical URL -->
   <link rel="canonical" href="https://leefbrowser.site/docs">
@@ -16,14 +16,14 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://leefbrowser.site/docs">
   <meta property="og:title" content="Documentation - Leef Browser">
-  <meta property="og:description" content="Learn how to get the most out of Leef Browser. Detailed guides on privacy tools, efficiency mode, and AI-blocking features.">
+  <meta property="og:description" content="Official documentation for Leef Browser. Detailed guides on privacy tools, tiered AI-Overview blocking, curated plugins, CPU/RAM limiters, and troubleshooting.">
   <meta property="og:image" content="https://leefbrowser.site/logo.svg">
   <meta property="og:site_name" content="Leef Browser">
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Documentation - Leef Browser">
-  <meta name="twitter:description" content="Learn how to get the most out of Leef Browser. Detailed guides on privacy tools, efficiency mode, and AI-blocking features.">
+  <meta name="twitter:description" content="Official documentation for Leef Browser. Detailed guides on privacy tools, tiered AI-Overview blocking, curated plugins, CPU/RAM limiters, and troubleshooting.">
   <meta name="twitter:image" content="https://leefbrowser.site/logo.svg">
 </head>
 
@@ -37,20 +37,20 @@
     <div class="nav-links">
       <a href="./">Home</a>
       <a href="docs" class="active" style="color: var(--primary-color);">Docs</a>
-      <a href="https://madebyqtech.substack.com" target="_blank" rel="noopener noreferrer">Blog</a>
+      <a href="blog/">Blog</a>
       <a href="downloads" class="btn btn-primary" id="nav-download">Download</a>
     </div>
   </nav>
 
   <header class="docs-hero">
     <div class="container">
-      <div class="pill-beta">Leef Help Center</div>
+      <div class="pill-beta">Leef Help Center &bull; Updated for v1.3</div>
       <h1>Documentation</h1>
       <p>Everything you need to know about the browser that respects your time, your hardware, and your privacy. No AI
         slop included.</p>
-      <div class="hero-actions" style="margin-top: 2rem; display: flex; gap: 1rem;">
+      <div class="hero-actions" style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
         <a href="#troubleshooter" class="btn btn-primary">Open Troubleshooter</a>
-        <a href="#installation" class="btn" style="border: 1.5px solid var(--overlay-border);">Installation Guide</a>
+        <a href="#installation" class="btn" style="border: 1.5px solid var(--overlay-border);">Installation &amp; Verification</a>
       </div>
     </div>
   </header>
@@ -75,7 +75,7 @@
             <polyline points="7 10 12 15 17 10" />
             <line x1="12" y1="15" x2="12" y2="3" />
           </svg>
-          Installation
+          Installation &amp; Updates
         </a>
         <a href="#setup" class="sidebar-link">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -83,16 +83,24 @@
             <path
               d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
           </svg>
-          Setup Wizard
+          Onboarding &amp; Languages
         </a>
 
-        <div class="sidebar-heading">Privacy & Security</div>
+        <div class="sidebar-heading">Search &amp; Privacy</div>
+        <a href="#ai-blocking" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" width="18" height="18">
+            <path d="M18.36 6.64a9 9 0 1 1-12.73 0" />
+            <line x1="12" y1="2" x2="12" y2="12" />
+          </svg>
+          AI-Free Search
+        </a>
         <a href="#ad-blocking" class="sidebar-link">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round" width="18" height="18">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
           </svg>
-          Ad-blocking
+          Ad &amp; Tracker Blocking
         </a>
         <a href="#gpc" class="sidebar-link">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -110,10 +118,10 @@
             <line x1="2" y1="12" x2="22" y2="12"></line>
             <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
           </svg>
-          Site Identity
+          Site Identity &amp; Dashboard
         </a>
 
-        <div class="sidebar-heading">Customization</div>
+        <div class="sidebar-heading">Hub, Tools &amp; Plugins</div>
         <a href="#leef-hub" class="sidebar-link">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round" width="18" height="18">
@@ -124,24 +132,6 @@
           </svg>
           Leef Hub
         </a>
-
-
-        <div class="sidebar-heading">Advanced Features</div>
-        <a href="#efficiency-mode" class="sidebar-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round" width="18" height="18">
-            <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
-          </svg>
-          Efficiency Mode
-        </a>
-        <a href="#ai-blocking" class="sidebar-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round" width="18" height="18">
-            <path d="M18.36 6.64a9 9 0 1 1-12.73 0" />
-            <line x1="12" y1="2" x2="12" y2="12" />
-          </svg>
-          AI-Free Search
-        </a>
         <a href="#leef-news" class="sidebar-link">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round" width="18" height="18">
@@ -149,13 +139,29 @@
             <path d="M4 4a16 16 0 0 1 16 16" />
             <circle cx="5" cy="19" r="1" />
           </svg>
-          Leef News
+          Leef News &amp; Live Sports
+        </a>
+        <a href="#plugins-utilities" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" width="18" height="18">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+          </svg>
+          Plugins &amp; Daily Utilities
+        </a>
+
+        <div class="sidebar-heading">Performance &amp; Labs</div>
+        <a href="#efficiency-mode" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" width="18" height="18">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+          </svg>
+          Performance &amp; Limiters
         </a>
         <a href="#leef-labs" class="sidebar-link">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round" width="18" height="18">
-            <path
-              d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+            <path d="M9 3h6v4l4 8a3 3 0 0 1-2.68 4.34H7.68A3 3 0 0 1 5 15l4-8V3z" />
+            <line x1="8" y1="3" x2="16" y2="3" />
           </svg>
           Leef Labs
         </a>
@@ -185,7 +191,7 @@
             <line x1="12" y1="16" x2="12" y2="12" />
             <line x1="12" y1="8" x2="12.01" y2="8" />
           </svg>
-          Other Issues
+          Other Common Issues
         </a>
 
         <div class="sidebar-heading">Feedback</div>
@@ -229,10 +235,10 @@
             <div class="troubleshooter-options">
               <div class="troubleshooter-btn" data-next="installation-issues">I'm having trouble downloading, installing, or updating the browser</div>
               <div class="troubleshooter-btn" data-next="site-loading">A specific website isn't loading or looks broken</div>
-              <div class="troubleshooter-btn" data-next="search-privacy">Search & Privacy troubleshooting</div>
-              <div class="troubleshooter-btn" data-next="video-issues">Video player & audio troubleshooting</div>
-              <div class="troubleshooter-btn" data-next="performance">Performance troubleshooting</div>
-              <div class="troubleshooter-btn" data-next="other-issues">Something else / Other error screens</div>
+              <div class="troubleshooter-btn" data-next="search-privacy">Search, Google calculators/dictionary, &amp; privacy settings</div>
+              <div class="troubleshooter-btn" data-next="video-issues">Video player, Netflix/Spotify DRM, &amp; audio troubleshooting</div>
+              <div class="troubleshooter-btn" data-next="performance">Performance, memory, &amp; tab hibernation troubleshooting</div>
+              <div class="troubleshooter-btn" data-next="other-issues">Something else / Crashing or visual glitches</div>
             </div>
           </div>
 
@@ -249,11 +255,12 @@
 
           <!-- Search & Privacy Step -->
           <div class="troubleshooter-step" data-step="search-privacy">
-            <div class="troubleshooter-question">What search or privacy feature are you trying to configure?</div>
+            <div class="troubleshooter-question">What search or privacy behavior are you seeing?</div>
             <div class="troubleshooter-options">
-              <div class="troubleshooter-btn" data-next="search-fallback-result">Sometimes I google something and it redirects me to DuckDuckGo</div>
-              <div class="troubleshooter-btn" data-next="setup">I want to clear my browsing data or start fresh (reset settings)</div>
+              <div class="troubleshooter-btn" data-next="google-widgets-result">Google calculators, weather, or unit converters disappeared</div>
+              <div class="troubleshooter-btn" data-next="search-fallback-result">Sometimes I Google something and it redirects me to DuckDuckGo</div>
               <div class="troubleshooter-btn" data-next="autocomplete-result">Address bar search suggestions aren't appearing as I type</div>
+              <div class="troubleshooter-btn" data-next="setup">I want to clear my browsing data or re-run first-time setup</div>
             </div>
           </div>
 
@@ -261,8 +268,9 @@
           <div class="troubleshooter-step" data-step="video-issues">
             <div class="troubleshooter-question">What kind of media issue are you experiencing?</div>
             <div class="troubleshooter-options">
-              <div class="troubleshooter-btn" data-next="youtube">YouTube or videos behave strangely</div>
-              <div class="troubleshooter-btn" data-next="audio">Music or audio stops in the background</div>
+              <div class="troubleshooter-btn" data-next="youtube">YouTube videos won't play or speed through strangely</div>
+              <div class="troubleshooter-btn" data-next="drm-result">Netflix, Spotify, or Disney+ won't play protected media</div>
+              <div class="troubleshooter-btn" data-next="audio">Music or audio stops/stutters in background tabs</div>
             </div>
           </div>
 
@@ -290,9 +298,9 @@
 
           <!-- Adblock Check Step -->
           <div class="troubleshooter-step" data-step="adblock-check">
-            <div class="troubleshooter-question">Are you using "Comprehensive" ad-blocking?</div>
+            <div class="troubleshooter-question">Are you using "Comprehensive" ad-blocking or Fingerprinting Labs?</div>
             <div class="troubleshooter-options">
-              <div class="troubleshooter-btn" data-next="site-loading-yes">Yes, it's set to Comprehensive</div>
+              <div class="troubleshooter-btn" data-next="site-loading-yes">Yes, Comprehensive blocking or Fingerprinting Protection is on</div>
               <div class="troubleshooter-btn" data-next="site-loading-no">No, I'm using Basic or None</div>
             </div>
           </div>
@@ -303,7 +311,7 @@
             <div class="troubleshooter-options">
               <div class="troubleshooter-btn" data-next="youtube-blocked">The video won't play / Ad-blocker detected
               </div>
-              <div class="troubleshooter-btn" data-next="youtube-warp">The video is playing at crazy fast speed</div>
+              <div class="troubleshooter-btn" data-next="youtube-warp">The video is playing at 16x speed or delays starting</div>
             </div>
           </div>
 
@@ -311,8 +319,8 @@
           <div class="troubleshooter-step" data-step="audio">
             <div class="troubleshooter-question">Does it happen when you switch to another tab?</div>
             <div class="troubleshooter-options">
-              <div class="troubleshooter-btn" data-next="audio-background">Yes, it stops when I leave the tab</div>
-              <div class="troubleshooter-btn" data-next="audio-random">No, it just stops randomly</div>
+              <div class="troubleshooter-btn" data-next="audio-background">Yes, the tab suspends or pauses after a few minutes in the background</div>
+              <div class="troubleshooter-btn" data-next="audio-random">No, audio stutters or crackles during playback</div>
             </div>
           </div>
 
@@ -328,36 +336,26 @@
           <!-- Results -->
           <div class="troubleshooter-step" data-step="site-loading-yes">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Dial it back</h5>
-              <p>Comprehensive blocking can sometimes be too aggressive and break site layouts. Try switching to
-                <strong>Basic</strong> blocking or disabling it entirely via <strong>Settings &gt; Privacy &amp;
-                  Security</strong>.
-              </p>
-              <p style="margin-top: 1rem; font-style: italic; opacity: 0.8;">If this doesn't fix it, we're very happy to
-                help personally! Please <a href="#bug-reporting">report the issue</a> so we can improve Leef.</p>
+              <h5>Suggested Solution: Dial Back Blocking or Lab Spoofing</h5>
+              <p>Comprehensive blocking (or experimental flags like <strong>Stealth User Agent</strong> and <strong>Font Masking</strong> in <strong>Leef Labs</strong>) can occasionally break strict sites. Try switching Ad &amp; Tracker Blocking to <strong>Basic</strong> via <strong>Settings &gt; Privacy &amp; Security</strong>, or clearing cookies for that site via the <strong>Globe Icon &gt; Clear Site Cookies</strong>.</p>
+              <p style="margin-top: 1rem; font-style: italic; opacity: 0.8;">If this doesn't fix it, please <a href="#bug-reporting">report the issue</a> so we can improve Leef.</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
 
           <div class="troubleshooter-step" data-step="site-loading-no">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Check Recovery Mode</h5>
-              <p>If the site is broken even with basic blocking, an internal component might be stuck. Try launching in
-                <a href="#recovery-mode">Recovery Mode</a> and selecting <strong>Reset Window</strong> or <strong>Reset
-                  Config</strong>.
-              </p>
-              <p style="margin-top: 1rem; font-style: italic; opacity: 0.8;">Still broken? We want to hear about it.
-                Please <a href="#bug-reporting">reach out</a> and we'll help you get it sorted.</p>
+              <h5>Suggested Solution: Clear Site Cookies or Use Recovery Mode</h5>
+              <p>First try clicking the address bar <strong>Globe Icon &gt; Clear Site Cookies</strong> and refreshing. If multiple sites fail to render properly, launch <a href="#recovery-mode">Recovery Mode</a> (hold <strong>Shift</strong> while opening Leef) and select <strong>Reset Window</strong> or <strong>Reset Config</strong> (note: Reset Config also resets bookmarks).</p>
+              <p style="margin-top: 1rem; font-style: italic; opacity: 0.8;">Still broken? Please <a href="#bug-reporting">reach out</a> and we'll help you get it sorted.</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
 
           <div class="troubleshooter-step" data-step="youtube-blocked">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Disable Ad-blocking for YouTube</h5>
-              <p>YouTube has recently started aggressively blocking ad-blockers. To watch videos, you may need to
-                disable Leef's ad-blocker entirely via <strong>Settings &gt; Privacy &amp; Security</strong>. We are
-                working on a more permanent fix!</p>
+              <h5>Suggested Solution: Refresh Filter Lists or Switch Blocking Tier</h5>
+              <p>Go to <strong>Settings &gt; Privacy &amp; Security</strong> and click <strong>Refresh Engine &amp; Lists</strong> to pull the latest filter updates. If YouTube still blocks playback, temporarily switch Ad &amp; Tracker Blocking to <strong>Basic</strong> or <strong>None</strong>.</p>
               <p style="margin-top: 1rem; font-style: italic; opacity: 0.8;">Not working? Please <a
                   href="#bug-reporting">let us know</a>. We track these changes closely to keep Leef compatible.</p>
             </div>
@@ -366,98 +364,89 @@
 
           <div class="troubleshooter-step" data-step="youtube-warp">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Disable "Warp Speed" Lab</h5>
-              <p>You likely enabled <strong>YouTube Warp Speed</strong> in <code>leef://labs</code>. This skips
-                unskippable ads by playing them at 16x speed, but it can sometimes get stuck on the main video. Try
-                toggling it off.</p>
+              <h5>Suggested Solution: Disable "YouTube Warp Speed" in Leef Labs</h5>
+              <p>You likely enabled <strong>YouTube Warp Speed</strong> in <strong>Leef Labs</strong> (accessible from the <strong>Labs</strong> button on the Leef Hub or <strong>Settings &gt; Advanced &gt; Labs</strong>). It fast-forwards unskippable ads at 16x speed, which can cause a 5&ndash;10s startup delay or affect video playback. Toggle it off and reload.</p>
+            </div>
+            <button class="troubleshooter-reset">Start over</button>
+          </div>
+
+          <div class="troubleshooter-step" data-step="drm-result">
+            <div class="troubleshooter-result">
+              <h5>Suggested Solution: Check Widevine CDM Availability &amp; Labs</h5>
+              <p>Because Leef doesn't ship proprietary blobs in its open-source installer, it automatically loads the signed Widevine DRM module from a local installation of <strong>Google Chrome</strong> or <strong>Microsoft Edge</strong> (or system Chromium on Linux). Make sure Chrome or Edge is installed on your machine, and verify that <strong>Block DRM Content</strong> is turned OFF in <strong>Settings &gt; Advanced &gt; Labs</strong>.</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
 
           <div class="troubleshooter-step" data-step="audio-background">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Disable Background Limit</h5>
-              <p>In <strong>Settings &gt; Privacy &amp; Security</strong>, make sure "Background Limit" is toggled OFF.
-                When enabled, Leef pauses all background audio and video to save resources.</p>
-              <p style="margin-top: 1rem; font-style: italic; opacity: 0.8;">Still stopping? We're happy to investigate.
-                Open a <a href="#bug-reporting">ticket</a> or email us!</p>
+              <h5>Suggested Solution: Adjust Background Activity Limits</h5>
+              <p>Open <strong>Settings &gt; Performance</strong> and toggle OFF <strong>Background activity limits</strong> (which suspends inactive tabs after 5 minutes to save memory) or raise/disable your <strong>RAM Limiter</strong> threshold.</p>
+              <p style="margin-top: 1rem; font-style: italic; opacity: 0.8;">Still stopping? Open a <a href="#bug-reporting">ticket</a> or email us!</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
 
           <div class="troubleshooter-step" data-step="audio-random">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Check Efficiency Mode</h5>
-              <p>Efficiency Mode throttles background tabs to 30% CPU. If your audio stream is high quality, this can
-                cause stuttering. Try disabling Efficiency Mode in <strong>Settings &gt; Performance</strong>.</p>
-              <p style="margin-top: 1rem; font-style: italic; opacity: 0.8;">If it's still stuttering, we want to know.
-                Help us tune our performance by <a href="#bug-reporting">reporting it</a>.</p>
+              <h5>Suggested Solution: Check CPU Limiter &amp; Audio Scrambler</h5>
+              <p>In <strong>Settings &gt; Performance</strong>, check that your <strong>CPU Limiter</strong> slider isn't set too low and try toggling off <strong>Efficiency Mode</strong>. If you hear slight crackling, also check <strong>Settings &gt; Advanced &gt; Labs</strong> and make sure <strong>Audio Scrambler</strong> (part of Fingerprinting Protection) is turned off.</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
 
           <div class="troubleshooter-step" data-step="performance-yes">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Enable Efficiency Mode</h5>
-              <p>If you have many tabs, <a href="#efficiency-mode">Efficiency Mode</a> is your best friend. It throttles
-                background tabs to save RAM and CPU. Enable it in <strong>Settings &gt; Performance</strong>.</p>
-              <p style="margin-top: 1rem; font-style: italic; opacity: 0.8;">Browser still slow? We're happy to help you
-                diagnose it. Please <a href="#bug-reporting">contact us</a>.</p>
+              <h5>Suggested Solution: Enable Efficiency Mode &amp; RAM/CPU Limiters</h5>
+              <p>Head to <strong>Settings &gt; Performance</strong> and enable <a href="#efficiency-mode">Efficiency Mode</a>, keep <strong>Background activity limits</strong> enabled, and set a <strong>RAM Limiter</strong> budget (up to 4000 MB) so Leef automatically freezes idle tabs before memory balloons.</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
 
           <div class="troubleshooter-step" data-step="performance-no">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Rebuild AppData</h5>
-              <p>If the browser is slow with only a few tabs, there might be corrupted data. Try the <strong>Rebuild
-                  AppData</strong> option in <a href="#recovery-mode">Recovery Mode</a> (hold Shift at launch).</p>
-              <p style="margin-top: 1rem; font-style: italic; opacity: 0.8;">No luck? We're very happy to help
-                personally. Please <a href="#bug-reporting">open a bug report</a>.</p>
+              <h5>Suggested Solution: Check Plugins or Rebuild AppData</h5>
+              <p>If Leef feels sluggish with only a few tabs, check your active plugins in the toolbar <strong>Plugins</strong> menu, or launch <a href="#recovery-mode">Recovery Mode</a> (hold <strong>Shift</strong> at launch) and use <strong>Rebuild AppData</strong> for a clean slate (note: this clears all local sessions and data).</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
 
           <div class="troubleshooter-step" data-step="other-issues-visual">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Toggle Hardware Acceleration / GPU Settings</h5>
-              <p>Visual glitches, black/white windows, or flickering are usually caused by conflicts with the GPU process. Try launching Leef from your terminal/command line with the <code>--disable-gpu</code> flag. If the window displays correctly, go to <strong>Settings &gt; Performance</strong> and disable <strong>Hardware Acceleration</strong>.</p>
-              <p style="margin-top: 1rem;">Alternatively, you can launch in <a href="#recovery-mode">Recovery Mode</a> (hold Shift at launch) and select <strong>Reset Window Layout</strong> to reset corrupt graphic states.</p>
+              <h5>Suggested Solution: Launch with <code>--disable-gpu</code> or Reset Window</h5>
+              <p>Visual glitches, black/white windows, or flickering are typically caused by GPU driver conflicts with Chromium. Try launching Leef from your terminal with the <code>--disable-gpu</code> flag, or hold <strong>Shift</strong> at launch to open <a href="#recovery-mode">Recovery Mode</a> and select <strong>Reset Window</strong>.</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
 
           <div class="troubleshooter-step" data-step="other-issues-network">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Check Connection & DNS</h5>
-              <p>Network errors like <code>ERR_CONNECTION_RESET</code> are usually external. Try restarting your router
-                or checking your firewall. See more in <a href="#other-issues">Other Issues</a>.</p>
-              <p style="margin-top: 1rem; font-style: italic; opacity: 0.8;">Can't connect? We're happy to help you
-                troubleshoot. Please <a href="#bug-reporting">get in touch</a>.</p>
+              <h5>Suggested Solution: Check DNS over HTTPS, Proxy, &amp; Connection</h5>
+              <p>Network errors like <code>ERR_CONNECTION_RESET</code> are usually external, or caused by ISP conflicts with custom DNS/proxy settings. Check <strong>DNS over HTTPS</strong> and <strong>Proxy Settings</strong> under <strong>Settings &gt; Advanced</strong>. See more in <a href="#other-issues">Other Common Issues</a>.</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
 
           <div class="troubleshooter-step" data-step="recovery-mode-result">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Use Recovery Mode</h5>
-              <p>For persistent crashes or startup failures, <a href="#recovery-mode">Recovery Mode</a> is the best tool
-                to reset your configuration without losing data.</p>
-              <p style="margin-top: 1rem; font-style: italic; opacity: 0.8;">Still crashing? We're very happy to help
-                you fix it! Please <a href="#bug-reporting">report the crash</a>.</p>
+              <h5>Suggested Solution: Launch Recovery Mode</h5>
+              <p>Hold <strong>Shift</strong> while opening Leef (or launch with <code>--recovery</code>) to open <a href="#recovery-mode">Recovery Mode</a>. From there you can reset window bounds, save a scrubbed diagnostic log (<code>leef-diagnostic.txt</code>), reset config, or rebuild AppData.</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
 
           <div class="troubleshooter-step" data-step="setup">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Reset & Re-run Setup</h5>
-              <p>You can re-trigger the first-launch experience or clear all local browsing data at any time by going to
-                <strong>Settings &gt; Privacy &amp; Security</strong> and using the <strong>Re-run Setup Wizard</strong>
-                or <strong>Clear Browser Data</strong> buttons.</p>
-              <p style="margin-top: 1rem; font-style: italic; opacity: 0.8;">Need a deep clean? You can also launch in
-                <a href="#recovery-mode">Recovery Mode</a> (Hold Shift at launch) and select <strong>rebuild
-                  appdata</strong>.</p>
+              <h5>Suggested Solution: Clear Data or Redo First-Time Setup</h5>
+              <p>Go to <strong>Settings &gt; Privacy &amp; Security</strong> and click <strong>Clear Data Now</strong> (to wipe history, cookies, and cache) or <strong>Redo First-Time Setup</strong> to walk through the onboarding wizard again.</p>
+            </div>
+            <button class="troubleshooter-reset">Start over</button>
+          </div>
+
+          <div class="troubleshooter-step" data-step="google-widgets-result">
+            <div class="troubleshooter-result">
+              <h5>Suggested Solution: Switch AI Blocker to "Visual Hide" or Enable Native Dictionary</h5>
+              <p>By default, Leef uses <strong>Deep Block</strong> (<code>&amp;udm=14</code> Web mode) so Google never generates AI Overviews on its servers—which also strips Google's interactive calculator and weather widgets. To keep Google search widgets while still hiding AI Overviews, switch <strong>Google AI Overview Blocker</strong> to <strong>Visual Hide</strong> in <strong>Settings &gt; Browsing</strong>. For word definitions, keep <strong>Native Dictionary Card</strong> toggled ON!</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
@@ -465,15 +454,15 @@
           <div class="troubleshooter-step" data-step="updater-fail-result">
             <div class="troubleshooter-result">
               <h5>Suggested Solution: Download Direct Update</h5>
-              <p>If the in-app automatic updater fails to download or apply a new version, you can always download and run the latest installer directly from the official <a href="https://github.com/git-QTech/leef/releases">Leef GitHub Releases page</a>.</p>
+              <p>Leef includes a built-in self-updater on Windows and macOS (v1.3.0+). If an automatic update fails or you are running the Linux AppImage, download the latest release directly from our <a href="downloads">Downloads page</a> or <a href="https://github.com/git-QTech/leef/releases">GitHub Releases</a>.</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
 
           <div class="troubleshooter-step" data-step="already-open-result">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Use OS-Native Version</h5>
-              <p>This error is a known bug that occurs when trying to run the Windows version of Leef via compatibility/emulation layers (like Wine or Proton) on macOS or Linux. Please make sure you have downloaded and installed the correct native build built for your specific operating system (e.g. macOS <code>.dmg</code>/<code>.pkg</code> or Linux package).</p>
+              <h5>Suggested Solution: Close Background Process or Use OS-Native Build</h5>
+              <p>Make sure all Leef windows are closed (check Task Manager / Activity Monitor for lingering Leef processes). Also ensure you aren't running the Windows <code>.exe</code> through Wine/Proton on macOS or Linux—download the native macOS Universal <code>.dmg</code> or Linux <code>.AppImage</code> instead.</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
@@ -481,39 +470,39 @@
           <div class="troubleshooter-step" data-step="smartscreen-result">
             <div class="troubleshooter-result">
               <h5>Suggested Solution: Bypass Windows SmartScreen</h5>
-              <p>Because Leef is a newly released, open-source project, Windows Defender SmartScreen might display a message saying "Windows protected your PC". To finish installation, click the <strong>More Info</strong> link on that screen, and then select the <strong>Run Anyway</strong> button that appears.</p>
+              <p>Because Leef is a CC0 open-source project and does not pay corporate certificate authorities, Windows Defender SmartScreen may display "Windows protected your PC". Click <strong>More Info</strong> and then <strong>Run Anyway</strong>. You can verify the binary's cryptographic checksum first via our <a href="#installation">Verification guide</a>.</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
 
           <div class="troubleshooter-step" data-step="gatekeeper-result">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Allow Installation in macOS Settings</h5>
-              <p>To open Leef on macOS for the first time, you must right-click (or Control-click) the application icon and select <strong>Open</strong> from the context menu. If you double-clicked it and got blocked by Gatekeeper, open the macOS <strong>System Settings</strong> app, navigate to <strong>Privacy & Security</strong>, scroll down to the Security section, and click the button to allow Leef to open.</p>
+              <h5>Suggested Solution: Allow Open in macOS Gatekeeper</h5>
+              <p>On first launch, right-click (or Control-click) <strong>Leef Browser</strong> in your <strong>Applications</strong> folder and choose <strong>Open</strong>. If macOS still blocks it, open <strong>System Settings &gt; Privacy &amp; Security</strong>, scroll down to Security, and click <strong>Open Anyway</strong>. Once installed, Leef's native macOS self-updater (v1.3.0+) handles future updates automatically without Gatekeeper prompts.</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
 
           <div class="troubleshooter-step" data-step="autocomplete-result">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Enable Live Autocomplete</h5>
-              <p>To maximize your privacy, Leef disables search queries autocomplete by default so that nothing is sent to search engines as you type. If you prefer live search suggestions, you can turn this option on by going to <strong>Settings &gt; Privacy &amp; Security</strong> and toggling ON the <strong>Live Autocomplete</strong> setting.</p>
+              <h5>Suggested Solution: Enable Live Autocomplete Suggestions</h5>
+              <p>To protect your privacy, Leef disables live search suggestions by default so your keystrokes aren't sent to external APIs while typing. You can turn live suggestions on anytime in <strong>Settings &gt; Browsing</strong> (or <strong>Settings &gt; Privacy &amp; Security</strong>) by toggling ON <strong>Live Autocomplete Suggestions</strong>.</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
 
           <div class="troubleshooter-step" data-step="ssl-clock-result">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Check System Date & Time</h5>
-              <p>Chromium requires highly accurate system time to establish secure HTTPS connections. If your computer's system clock is off by even a few minutes, security handshakes will fail and show certificate warnings. Go to your operating system's settings and verify that your date, time, and timezone are set to synchronize automatically.</p>
+              <h5>Suggested Solution: Check System Date &amp; Time</h5>
+              <p>Chromium requires accurate system time to establish secure HTTPS connections. Verify that your operating system's date, time, and timezone are set to synchronize automatically.</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
 
           <div class="troubleshooter-step" data-step="search-fallback-result">
             <div class="troubleshooter-result">
-              <h5>Suggested Solution: Automatic Search Engine Fallback</h5>
-              <p>This is expected behavior! Google is currently changing their search engine frequently, so some things may break with certain searches. To ensure you can always find what you're looking for, if a Google search fails, Leef automatically falls back to DuckDuckGo.</p>
+              <h5>Suggested Solution: Search Engine Safe Mode Fallback</h5>
+              <p>This is expected crash protection! When Google changes its search scripts in ways that conflict with AI Overview filtering and cause a renderer crash, Leef's <strong>Search Engine Safe Mode</strong> automatically reloads your query on DuckDuckGo so you never get stuck in a crash loop.</p>
             </div>
             <button class="troubleshooter-reset">Start over</button>
           </div>
@@ -538,56 +527,63 @@
             <polyline points="7 10 12 15 17 10" />
             <line x1="12" y1="15" x2="12" y2="3" />
           </svg>
-          Installation
+          Installation &amp; Updates
         </h2>
-        <p>Leef is officially available for Windows, macOS, and Linux. You can read the setup steps for your platform below.</p>
+        <p>Leef runs natively on Windows, macOS, and Linux with zero bundled adware or background telemetry daemons.</p>
 
         <div class="docs-card">
           <span class="feature-tag">Windows</span>
           <h4>Windows Installation (64-bit)</h4>
-          <p>1. Grab the latest <code>.exe</code> installer from our <a href="https://github.com/git-QTech/leef/releases">GitHub
-              Releases</a> page or the <a href="downloads">Downloads page</a>.</p>
-          <p>2. Run the installer. You may see a "Windows Protected your PC" SmartScreen alert: this is because we haven't
-            purchased an expensive code-signing certificate yet. Click <strong>More Info</strong> and then <strong>Run
-              Anyway</strong>.</p>
-          <p>3. Leef installs and launches automatically. No bundled extras or adware.</p>
+          <p>1. Download the latest <code>leef-browser-setup-*.exe</code> installer from the <a href="downloads">Downloads page</a> or <a href="https://github.com/git-QTech/leef/releases">GitHub Releases</a>.</p>
+          <p>2. Run the installer. Because we don't pay corporate certificate authorities, Windows SmartScreen may show "Windows protected your PC"—click <strong>More Info</strong> and then <strong>Run Anyway</strong>.</p>
+          <p>3. You can customize your install directory during setup. Future updates download seamlessly in-app with a persistent <strong>Restart</strong> pill in the top bar.</p>
         </div>
 
         <div class="docs-card">
           <span class="feature-tag">macOS</span>
-          <h4>macOS Installation (Universal)</h4>
-          <p>1. Download the latest Universal <code>.dmg</code> from our <a href="https://github.com/git-QTech/leef/releases">GitHub
-              Releases</a> page or <a href="downloads">Downloads page</a>. It runs natively on both Apple Silicon (M1&ndash;M4) and Intel Macs.</p>
-          <p>2. Double-click the downloaded <code>.dmg</code> file to mount it.</p>
-          <p>3. Drag the <strong>Leef</strong> icon into your <strong>Applications</strong> folder.</p>
-          <p>4. Since our builds are not signed with an Apple Developer certificate, right-click the app in your Applications folder and select <strong>Open</strong> on the first launch to bypass Gatekeeper.</p>
+          <h4>macOS Installation (Universal &bull; Apple Silicon &amp; Intel)</h4>
+          <p>1. Download the Universal <code>.dmg</code> from our <a href="downloads">Downloads page</a> or <a href="https://github.com/git-QTech/leef/releases">GitHub Releases</a>. It runs natively on both Apple Silicon (M-series chips) and Intel Macs.</p>
+          <p>2. Mount the <code>.dmg</code> and drag <strong>Leef Browser</strong> into your <strong>Applications</strong> folder.</p>
+          <p>3. On your very first launch, right-click (or Control-click) the app in <strong>Applications</strong> and choose <strong>Open</strong> (or allow it in <strong>System Settings &gt; Privacy &amp; Security</strong>) to clear Gatekeeper.</p>
+          <p>4. <strong>Native macOS Self-Updater (v1.3.0+):</strong> Once installed, Leef updates itself natively on macOS—automatically clearing quarantine attributes and swapping the app bundle cleanly on restart or quit without repeat Gatekeeper prompts.</p>
         </div>
 
         <div class="docs-card">
           <span class="feature-tag">Linux</span>
           <h4>Linux Installation (x86_64 AppImage)</h4>
-          <p>1. Download the latest <code>.AppImage</code> package from our <a href="https://github.com/git-QTech/leef/releases">GitHub Releases</a> page or <a href="downloads">Downloads page</a>.</p>
+          <p>1. Download the latest <code>.AppImage</code> package from our <a href="downloads">Downloads page</a> or <a href="https://github.com/git-QTech/leef/releases">GitHub Releases</a>.</p>
           <p>2. Mark the file executable: <code>chmod +x Leef-Browser-*.AppImage</code>.</p>
           <p>3. Launch the AppImage directly from your terminal or file manager.</p>
         </div>
 
         <div class="docs-card">
-          <span class="feature-tag">Verification</span>
-          <h4>Verify Download Authenticity &amp; Inspect Code</h4>
-          <p>All releases provide an official <code>SHA256SUMS.txt</code> file so you can prove your installer matches the open-source code:</p>
-          <ul style="list-style-type: disc; padding-left: 1.5rem; margin-top: 0.5rem; display: grid; gap: 0.5rem; font-size: 0.95rem;">
-            <li><strong>Windows (PowerShell):</strong> <code>Get-FileHash .\leef-browser-setup-*.exe -Algorithm SHA256</code></li>
-            <li><strong>macOS (Terminal):</strong> <code>shasum -a 256 Leef-Browser-*-universal.dmg</code></li>
-            <li><strong>Linux (Terminal):</strong> <code>sha256sum Leef-Browser-*.AppImage</code></li>
+          <span class="feature-tag">Cryptographic Verification</span>
+          <h4>Verify Checksums, SLSA Provenance &amp; Source Code</h4>
+          <p>Every Leef release provides three independent ways to prove your binary matches our open-source repository line-for-line:</p>
+          <ul style="list-style-type: disc; padding-left: 1.5rem; margin-top: 0.75rem; display: grid; gap: 0.65rem; font-size: 0.95rem;">
+            <li><strong>1. SHA-256 Checksums (<code>SHA256SUMS.txt</code>):</strong>
+              <ul style="list-style-type: circle; padding-left: 1.25rem; margin-top: 0.35rem; display: grid; gap: 0.3rem;">
+                <li><strong>Windows (PowerShell):</strong> <code>Get-FileHash .\leef-browser-setup-*.exe -Algorithm SHA256</code></li>
+                <li><strong>macOS (Terminal):</strong> <code>shasum -a 256 Leef-Browser-*.dmg</code></li>
+                <li><strong>Linux (Terminal):</strong> <code>sha256sum -c SHA256SUMS.txt</code></li>
+              </ul>
+            </li>
+            <li><strong>2. GitHub Artifact Attestations (SLSA Provenance via Sigstore):</strong> Verify cryptographically with the GitHub CLI that your binary was built directly by GitHub Actions from the exact commit in <code>git-QTech/leef</code>:<br>
+              <code>gh attestation verify &lt;installer-file&gt; --owner git-QTech</code>
+            </li>
+            <li><strong>3. Direct ASAR Source Extraction:</strong> Unpack the exact HTML, CSS, and JS running on your machine with <code>npx @electron/asar extract "path/to/app.asar" ./leef-unpacked</code>:
+              <ul style="list-style-type: circle; padding-left: 1.25rem; margin-top: 0.35rem; display: grid; gap: 0.3rem;">
+                <li><strong>Windows:</strong> <code>%LocalAppData%\Programs\private-browser\resources\app.asar</code></li>
+                <li><strong>macOS:</strong> <code>/Applications/Leef Browser.app/Contents/Resources/app.asar</code></li>
+                <li><strong>Linux:</strong> Extract the AppImage or inspect <code>/opt/Leef Browser/resources/app.asar</code></li>
+              </ul>
+            </li>
           </ul>
-          <p style="margin-top: 0.75rem;">
-            Because Leef is 100% open source under CC0 1.0 Universal, you can also unpack the packaged frontend source code directly with <code>npx @electron/asar extract resources/app.asar ./unpacked-code</code> and audit every line of JavaScript, HTML, and CSS against our GitHub repository.
-          </p>
         </div>
 
         <div class="docs-notice">
           <strong>Architecture Note</strong>
-          <p>macOS is our only universal build, supporting Apple Silicon and Intel natively. Windows and Linux support 64-bit (x86_64) processors. Native ARM support is not currently planned for standard Windows or Linux hardware.</p>
+          <p>macOS ships as a Universal binary supporting both Apple Silicon and Intel natively. Windows and Linux builds target 64-bit (<code>x86_64</code>) processors.</p>
         </div>
       </section>
 
@@ -598,42 +594,87 @@
             <path
               d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
           </svg>
-          Setup Wizard
+          Onboarding &amp; Languages
         </h2>
-        <p>On first launch, Leef walks you through a quick setup. No account creation, no newsletter signup.</p>
+        <p>On first launch, Leef walks you through a fast, respectful setup wizard—no accounts, no email prompts, and sane privacy defaults out of the box.</p>
         <div class="docs-card">
-          <h4>First-Time Configuration</h4>
-          <p>Toggle the Leef News feed and configure your privacy settings. The setup takes seconds.
-          </p>
-          <img src="docs_setup_wizard.png" alt="Leef Setup Wizard" class="docs-img">
-          <span class="docs-img-caption">Note: Interface shown is from v0.5.2 and is subject to change during
-            development.</span>
+          <h4>What You Configure in Onboarding</h4>
+          <ul class="docs-list">
+            <li><strong>Regional Language:</strong> Choose between <strong>English</strong> (American, British, or Canadian spelling), <strong>Français (French)</strong>, <strong>Español (Spanish)</strong>, <strong>Nederlands (Dutch)</strong>, and <strong>Deutsch (German)</strong>.</li>
+            <li><strong>Ad &amp; Tracker Protection:</strong> Pick <strong>None</strong>, <strong>Basic</strong> (100% offline), or <strong>Comprehensive</strong> filter list protection.</li>
+            <li><strong>Search &amp; News Preferences:</strong> Choose your <strong>Google AI Overview Blocker</strong> mode (Deep Block, Visual Hide, or Off), opt in or out of <strong>Live Search Autocomplete</strong>, pick your preferred <strong>News Providers</strong>, and enable the <strong>Native Dictionary Card</strong>.</li>
+            <li><strong>System &amp; Audio:</strong> Toggle automatic GitHub update checks and the built-in <strong>Per-Tab Volume Booster</strong>.</li>
+          </ul>
           <div class="docs-notice">
             <strong>Tip</strong>
-            <p>Missed a step or want a fresh start? You can re-run the entire Setup Wizard or clear your local browsing
-              data at any time via <strong>Settings &gt; Privacy &amp; Security</strong>.</p>
+            <p>Want to change your setup choices later? Every option is available in <strong>Settings</strong> (which also includes a live search bar at the top), or you can click <strong>Redo First-Time Setup</strong> anytime under <strong>Settings &gt; Privacy &amp; Security</strong>.</p>
           </div>
         </div>
       </section>
 
-      <!-- Privacy & Security -->
+      <!-- Search & Privacy -->
+      <section id="ai-blocking" class="docs-section">
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M18.36 6.64a9 9 0 1 1-12.73 0" />
+            <line x1="12" y1="2" x2="12" y2="12" />
+          </svg>
+          AI-Free Search
+        </h2>
+        <p>Leef keeps search clean and link-first with tiered AI Overview blocking, a restored native dictionary, and six built-in search engines.</p>
+
+        <div class="docs-card">
+          <span class="feature-tag">v1.2.2+</span>
+          <h4>Tiered Google AI Overview Blocker</h4>
+          <p>Configure how aggressively Leef handles Google AI Overviews in <strong>Settings &gt; Browsing</strong> (or <strong>Settings &gt; Privacy &amp; Security</strong>):</p>
+          <ul class="docs-list">
+            <li><strong>Deep Block (Default):</strong> Server-level Web mode (<code>&amp;udm=14</code>). Stops Google from generating AI Overviews on their servers altogether—saving bandwidth and keeping results strictly link-first.</li>
+            <li><strong>Visual Hide:</strong> In-page cosmetic hiding. Google still generates the overview in the background, and Leef hides it from view—preserving Google's interactive search widgets such as calculators, weather cards, and unit converters.</li>
+            <li><strong>Off:</strong> Standard Google Search with AI Overviews visible.</li>
+          </ul>
+        </div>
+
+        <div class="docs-card">
+          <span class="feature-tag">Beta</span>
+          <h4>Native Dictionary Card</h4>
+          <p>Google removed its classic built-in dictionary card in favor of AI answers. When AI Overviews are blocked, Leef restores instant word definitions at the top of search results using an open dictionary API with automatic 3.5-second fallback to Wikimedia Wiktionary's global CDN. Toggle this anytime in <strong>Settings &gt; Browsing</strong>.</p>
+        </div>
+
+        <div class="docs-card">
+          <h4>Search Engines, Quick Links &amp; Safe Mode</h4>
+          <ul class="docs-list">
+            <li><strong>6 Built-in Search Engines:</strong> Switch anytime between <strong>Google</strong>, <strong>DuckDuckGo</strong>, <strong>Brave Search</strong>, <strong>Startpage</strong>, <strong>Kagi</strong>, and <strong>Bing</strong> in <strong>Settings &gt; General</strong> or <strong>Settings &gt; Browsing</strong>.</li>
+            <li><strong>Custom Quick Links:</strong> Define favorite domains (e.g., <code>youtube.com</code>, <code>github.com</code>) in <strong>Settings &gt; Browsing</strong> for instant, zero-network address bar autofill—even when Live Autocomplete is disabled.</li>
+            <li><strong>Search Engine Safe Mode:</strong> If Google's search page scripts conflict and cause a renderer crash, Leef automatically recovers your search query on DuckDuckGo to prevent crash loops.</li>
+          </ul>
+        </div>
+      </section>
+
       <section id="ad-blocking" class="docs-section">
         <h2>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
           </svg>
-          Ad-blocking
+          Ad &amp; Tracker Blocking
         </h2>
-        <p>Leef includes a built-in ad-blocker with tiered protection levels, giving you control over how much gets
-          through.</p>
+        <p>Leef includes multi-layered protection against ads, trackers, insecure connections, and intrusive popups—all configurable under <strong>Settings &gt; Privacy &amp; Security</strong>.</p>
         <div class="docs-card">
           <h4>Blocking Tiers</h4>
           <ul class="docs-list">
-            <li><strong>None:</strong> No active blocking.</li>
-            <li><strong>Basic:</strong> Lightweight domain filtering, processed entirely offline.</li>
-            <li><strong>Comprehensive:</strong> Full engine protection using external filter lists. Blocks trackers,
-              ads, and known malware domains.</li>
+            <li><strong>None:</strong> No active ad or domain blocking.</li>
+            <li><strong>Basic:</strong> Lightweight domain-level tracker &amp; ad filtering processed <strong>100% offline</strong> with zero external list requests.</li>
+            <li><strong>Comprehensive:</strong> Full Ghostery-powered adblocking engine using community filter lists (such as EasyList) cached locally on disk. Blocks ads, tracking scripts, and known malicious domains, with a one-click <strong>Refresh Engine &amp; Lists</strong> button.</li>
+          </ul>
+        </div>
+
+        <div class="docs-card">
+          <h4>Additional Privacy Protections</h4>
+          <ul class="docs-list">
+            <li><strong>Tracking Protection (Standard / Strict) &amp; HTTPS-Only Mode:</strong> Upgrades connections to HTTPS automatically and blocks cross-site tracking domains on clean domain boundaries.</li>
+            <li><strong>CSS Tracking Sanitizer:</strong> Neutralizes invisible <code>1&times;1</code> tracking pixels and CSS-based fingerprinting beacons.</li>
+            <li><strong>Default-Deny Site Permissions &amp; Smart Popup Blocker:</strong> Camera, microphone, and location requests default to deny until you explicitly approve them, and blocked popups let you choose <strong>Allow Once</strong>, <strong>Always Allow</strong>, or <strong>Never Allow</strong> per domain.</li>
           </ul>
         </div>
       </section>
@@ -648,54 +689,35 @@
           </svg>
           GPC Signal
         </h2>
-        <p>Leef sends the <strong>Global Privacy Control (GPC)</strong> signal with every request, automatically telling websites that you do not want your personal data sold or shared. Under laws like California's CCPA and Europe's GDPR, participating websites are legally required to respect this signal.</p>
+        <p>Leef sends the <strong>Global Privacy Control (GPC)</strong> signal with every request (configurable in <strong>Settings &gt; Privacy &amp; Security</strong>), automatically telling websites that you do not want your personal data sold or shared under frameworks like CCPA and GDPR.</p>
 
         <div class="docs-card">
-          <h4>Standard-Compliant Verification (v0.5.1+)</h4>
-          <p>Leef verifies GPC compliance using the official GPC standard. Instead of monitoring unreliable page scripts, Leef checks for the presence of the <code>/.well-known/gpc.json</code> file at the site's origin, ensuring your privacy signal is honored without fingerprinting risks.</p>
+          <h4>Standard-Compliant Verification</h4>
+          <p>Leef verifies GPC compliance using the official W3C GPC specification. Instead of injecting invasive page scripts, Leef checks the origin's <code>/.well-known/gpc.json</code> endpoint to verify whether your opt-out signal is honored without adding fingerprinting surface.</p>
         </div>
 
         <div class="docs-card">
-          <h4>GPC Unsupported Blocklist (v0.6.1+)</h4>
-          <p>Starting with Leef v0.6.1, the browser ships with a continuously updated, built-in blocklist of domains identified as GPC non-compliant. When you visit a website on this blocklist (such as Amazon, Google, Facebook, or TikTok), Leef will display a red <strong>No GPC Support</strong> warning badge in the address bar's Globe Menu.</p>
-          <p style="margin-bottom: 1.5rem; font-size: 0.9rem; opacity: 0.85;">Without GPC compliance, websites may sell/share your browsing habits, track you across the web, build ad-targeting profiles, or ignore your explicit opt-out requests.</p>
-          <a href="https://gist.githubusercontent.com/Zexerif/cff8fb4f9cebc0bec205b2b2a37f73dc/raw/gistfile1.txt" target="_blank" class="btn btn-secondary" style="text-decoration: none; display: inline-flex;">View GPC Blocklist</a>
+          <h4>GPC Unsupported Blocklist</h4>
+          <p>Leef checks visited domains against a maintained list of known GPC non-compliant sites. When you visit a site known to ignore GPC (such as Amazon, Netflix, Reddit, or TikTok), Leef displays a red <strong>No GPC Support</strong> badge right in the address bar.</p>
+          <a href="gpc-list#blocked" class="btn btn-secondary" style="text-decoration: none; display: inline-flex;">View GPC Blocklist</a>
         </div>
 
         <div class="docs-card">
-          <h4>Manual Verification &amp; Site Verification States</h4>
-          <p>When you click the Globe Menu in the address bar, Leef shows the site's verification state:</p>
-          <ul style="padding-left: 1.25rem; line-height: 1.6; font-size: 0.95rem; margin-top: 0.5rem; margin-bottom: 1rem;">
-            <li><strong>Self-Verified:</strong> The site hosts its own official <code>/.well-known/gpc.json</code> file indicating active compliance.</li>
-            <li><strong>Manually Verified:</strong> The site has been audited by the Leef team and marked compliant in the browser database. In this state, the Globe Menu explicitly details <em>why</em> the site was verified.</li>
+          <h4>Manual Verification &amp; Caveat Codes</h4>
+          <p>Clicking the address bar's Site Identity button reveals whether a site is <strong>Self-Verified</strong> (via <code>/.well-known/gpc.json</code>) or <strong>Manually Verified</strong> by the Leef team, along with transparent verification criteria (1&ndash;5) and safety caveats (1&ndash;12):</p>
+          <ul style="padding-left: 1.25rem; line-height: 1.6; font-size: 0.95rem; margin-top: 0.5rem; margin-bottom: 1.25rem;">
+            <li><strong>Reasons 1&ndash;5:</strong> Explicit Privacy Policy commitment (1), public/direct confirmation (2), technical audit by Leef (3), privacy-respecting global framework (4), or verified privacy-first domain network (5).</li>
+            <li><strong>Caveats 1&ndash;12:</strong> Internal analytics retention (1), unverified enforcement (2), sub-service/embed exceptions (3), unaudited desktop software (4), parent/investor ownership (5), legal gray-area/AI data use (6), region-limited compliance (7 &amp; 9), bare-minimum privacy history (8), third-party ID verification (10), DNT-only statement (11), or explicit opt-in override (12).</li>
           </ul>
-
-          <h5 style="margin-top: 1rem; margin-bottom: 0.5rem; font-weight: 600;">Verification Reason Criteria (1–5):</h5>
-          <p style="font-size: 0.9rem; margin-bottom: 0.5rem; opacity: 0.85;">If manually verified, the menu will show one or more of these reasons:</p>
-          <ul style="padding-left: 1.25rem; line-height: 1.6; font-size: 0.95rem; margin-bottom: 1rem;">
-            <li><strong>1:</strong> Privacy Policy explicitly states it respects GPC as a legal opt-out request.</li>
-            <li><strong>2:</strong> Stated publicly, or in private correspondence with the Leef team or journalists, that they respect the GPC signal.</li>
-            <li><strong>3:</strong> Technically audited by the Leef team and confirmed to comply.</li>
-            <li><strong>4:</strong> Utilizes a known privacy-respecting framework that honors GPC globally.</li>
-            <li><strong>5:</strong> Part of a verified network of privacy-first domains.</li>
-          </ul>
-          
-          <h5 style="margin-top: 1.5rem; margin-bottom: 0.5rem; font-weight: 600;">Safety Caveats (1–6):</h5>
-          <p style="font-size: 0.9rem; margin-bottom: 0.5rem; opacity: 0.85;">Leef applies safety caveats to warn users about potential data protection limitations. These are <strong>only</strong> displayed if a site has specific known behaviors that could partially breach GPC principles (they are not shown for fully compliant sites):</p>
-          <ul style="padding-left: 1.25rem; line-height: 1.6; font-size: 0.95rem; margin-bottom: 1.5rem;">
-            <li><strong>Caveat 1 (Internal Data Use):</strong> Even though GPC signals are respected, the site may still use data internally for analytics, retention, or internal research.</li>
-            <li><strong>Caveat 2 (Unverified Enforcement):</strong> The site has technical compliance in place, but there is no hard evidence that they strictly comply with privacy requests.</li>
-            <li><strong>Caveat 3 (Partial Embed Ignore):</strong> The main site is compliant, but some elements or third-party sub-services embedded on the site may ignore GPC.</li>
-            <li><strong>Caveat 4 (Non-Audited Desktop Client):</strong> The site is compliant, but the company's desktop applications/launchers are not audited.</li>
-            <li><strong>Caveat 5 (Third-Party Investor Influence):</strong> The site is owned by an outside investor (e.g. Tencent, Amazon, Google) which may not follow the same privacy rules.</li>
-            <li><strong>Caveat 6 (Legal Gray Area):</strong> The site uses legal gray areas to process your data (e.g., AI chatbots using chat history despite GPC headers).</li>
-          </ul>
-          <a href="https://gist.githubusercontent.com/Zexerif/b45362241d75f03e84900719470bc961/raw/manualapproval" target="_blank" class="btn btn-secondary" style="text-decoration: none; display: inline-flex;">View Verified Domains &amp; Caveats</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+            <a href="gpc-list" class="btn btn-primary" style="text-decoration: none; display: inline-flex;">Open Interactive GPC Directory</a>
+            <a href="gpc-list#verified" class="btn btn-secondary" style="text-decoration: none; display: inline-flex;">View Verified Domains &amp; Caveats</a>
+          </div>
         </div>
 
         <div class="docs-notice" style="margin-top: 2rem;">
-          <strong>Dynamic Updates</strong>
-          <p>Please note: While these lists are currently accurate, as GPC regulations become more strictly enforced, websites may implement compliance and be removed from the blocklist in the future. This is why Leef's GPC database is hosted via public Gists and built directly into the browser, allowing for real-time list updates without requiring full application updates.</p>
+          <strong>Disclaimer on Dynamic Lists</strong>
+          <p>Corporate privacy policies change over time. Leef fetches GPC verification lists from public GitHub Gists (without sending personal data) so updates ship dynamically, but our indicator is informational and not a definitive legal ruling—always consult a site's current privacy policy when in doubt.</p>
         </div>
       </section>
 
@@ -707,30 +729,25 @@
             <line x1="2" y1="12" x2="22" y2="12"></line>
             <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
           </svg>
-          Site Identity
+          Site Identity &amp; Privacy Dashboard
         </h2>
-        <p>Transparency is key. Clicking the <strong>Globe Icon</strong> in the address bar gives you an instant
-          breakdown of the site you're visiting.</p>
+        <p>Clicking the <strong>Globe Icon</strong> on the left side of the address bar opens the redesigned Site Identity dashboard for the active tab.</p>
         <div class="docs-card">
-          <h4>The Globe Menu</h4>
-          <p>The Globe Icon provides a clear summary of the current site:</p>
+          <h4>Inside the Globe Menu</h4>
           <ul class="docs-list">
-            <li><strong>Ad-block stats:</strong> Real-time count of blocked trackers on the current page.</li>
-            <li><strong>WHOIS Lookup:</strong> See who owns the domain without leaving the browser.</li>
-            <li><strong>Security Details:</strong> Certificate info and connection strength.</li>
+            <li><strong>Live Ads &amp; Trackers Blocked:</strong> Separate real-time counters for ads and trackers blocked on the current page—click <strong>Trackers Blocked</strong> to inspect the exact list of blocked domains.</li>
+            <li><strong>Connection, GPC &amp; DRM Indicators:</strong> Shows HTTPS security status, GPC verification details, and whether protected Widevine <strong>DRM</strong> content is active on the page.</li>
+            <li><strong>Quick Site Actions:</strong> One-click <strong>Clear Site Cookies</strong>, built-in <strong>Lookup WHOIS Info</strong>, and direct access to the <strong>Privacy Dashboard</strong>.</li>
           </ul>
-          <div class="docs-notice">
-            <strong>Tip</strong>
-            <p>While the Globe Icon shows ad-blocking statistics, to change your blocking level or disable it entirely,
-              you must go to <strong>Settings &gt; Privacy &amp; Security</strong>.</p>
-          </div>
-          <img src="docs_globe_icon.png" alt="Globe Icon Menu" class="docs-img">
-          <span class="docs-img-caption">Note: Interface shown is from v0.5.2 and is subject to change during
-            development.</span>
+        </div>
+
+        <div class="docs-card">
+          <h4>Local Privacy Dashboard</h4>
+          <p>Open the <strong>Privacy Dashboard</strong> from the Globe Menu or <strong>Settings &gt; Privacy &amp; Security</strong> to view a 100% locally-stored summary of lifetime and current-session ads &amp; trackers blocked, your HTTPS vs. insecure connection ratio, and recent protection activity.</p>
         </div>
       </section>
 
-      <!-- Customization -->
+      <!-- Hub, Tools & Plugins -->
       <section id="leef-hub" class="docs-section">
         <h2>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -742,47 +759,14 @@
           </svg>
           Leef Hub
         </h2>
-        <p>The Hub is your new tab page: a clean workspace for the sites you actually use.</p>
+        <p>The Leef Hub is your New Tab workspace—built for speed, zero sponsored tiles, and clean personalization.</p>
         <div class="docs-card">
-          <h4>Managing Tiles</h4>
-          <p>Add, edit, and pin your favorite sites. Hover over a tile to see edit and delete options. No sponsored
-            content, ever.</p>
-        </div>
-      </section>
-
-
-
-      <!-- Advanced Features -->
-      <section id="efficiency-mode" class="docs-section">
-        <h2>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round">
-            <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
-          </svg>
-          Efficiency Mode
-        </h2>
-        <p>Efficiency Mode helps Leef stay fast by managing system resources automatically.</p>
-        <div class="docs-card">
-          <h4>Leef Limiter</h4>
-          <p>When enabled, Efficiency Mode hibernates background tabs after a period of inactivity and limits CPU usage.
-            Great for keeping things snappy when you've got a dozen tabs open.</p>
-        </div>
-      </section>
-
-      <section id="ai-blocking" class="docs-section">
-        <h2>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round">
-            <path d="M18.36 6.64a9 9 0 1 1-12.73 0" />
-            <line x1="12" y1="2" x2="12" y2="12" />
-          </svg>
-          AI-Free Search
-        </h2>
-        <p>Leef stops Google AI Overviews from generating entirely, keeping search results clean and link-first.</p>
-        <div class="docs-card">
-          <h4>Slop Filtering</h4>
-          <p>Leef automatically filters out AI-generated summary boxes from search results, saving bandwidth and giving
-            you direct access to the links you searched for.</p>
+          <h4>Customizing Your Hub</h4>
+          <ul class="docs-list">
+            <li><strong>Custom Colored Tiles:</strong> Pin your most-used sites and customize each tile's appearance with live Hue, Saturation, and Lightness sliders.</li>
+            <li><strong>Personalized Greeting &amp; Timezone:</strong> Set a custom <strong>Greeting Name</strong> (e.g., <em>"Good morning, Alex"</em>, localized across all supported languages) and select any custom <strong>Timezone</strong> (updated for 2026 permanent-DST regions) in <strong>Settings &gt; Hub</strong>.</li>
+            <li><strong>Quick Launch Bar:</strong> Jump straight to the <strong>Plugin Store</strong>, <strong>What's New</strong> changelog, <strong>Credits</strong>, or <strong>Leef Labs</strong> from the Hub footer.</li>
+          </ul>
         </div>
       </section>
 
@@ -794,13 +778,79 @@
             <path d="M4 4a16 16 0 0 1 16 16" />
             <circle cx="5" cy="19" r="1" />
           </svg>
-          Leef News
+          Leef News &amp; Live Sports
         </h2>
-        <p>Stay informed without being tracked. Leef News is a private, locally-fetched RSS feed from Yahoo.</p>
+        <p>Stay informed without surveillance. Headlines and live scores are fetched directly from public feeds to your computer with zero Leef middleman servers—and all tuning stays 100% on your device.</p>
+
         <div class="docs-card">
-          <h4>Private Headlines</h4>
-          <p>Headlines are fetched directly on your machine. Leef doesn't track what you read or build a profile from
-            your clicks. Dismiss any headline with the <strong>"I don't care"</strong> button.</p>
+          <span class="feature-tag">Multi-Source + Custom RSS</span>
+          <h4>News Providers, Word Filters &amp; On-Device Smart Tuning</h4>
+          <ul class="docs-list">
+            <li><strong>6 Built-in Sources + Custom RSS (Beta):</strong> Mix and match <strong>BBC News</strong>, <strong>Yahoo News</strong>, <strong>NPR News</strong>, <strong>Deutsche Welle (DW)</strong>, <strong>NOS Nieuws</strong>, and <strong>France 24</strong>—or add your own favorite blogs and outlets via <strong>Custom RSS/Atom URLs</strong> in <strong>Settings &gt; Hub</strong>.</li>
+            <li><strong>100% On-Device Smart Tuning:</strong> Rate stories to see more (<code>+</code>) or less (<code>-</code>) of specific entities and topics. Weights are calculated locally with automatic time decay and never leave your machine. Prefer a simple neutral dismiss button? Toggle <strong>Classic News Dismiss ("I Don't Care")</strong> in <strong>Leef Labs</strong>.</li>
+            <li><strong>Keyword Muting &amp; Manual Refresh:</strong> Hide headlines containing specific words or phrases via the <strong>News Word Filter</strong>, or enable <strong>Manual News Refresh</strong> so feeds only fetch when you click Refresh.</li>
+          </ul>
+        </div>
+
+        <div class="docs-card">
+          <span class="feature-tag">v1.1.0+</span>
+          <h4>Live Sports Scores</h4>
+          <p>Follow your favorite teams in <strong>Settings &gt; Hub &gt; Sports Scores</strong> to pin live match cards right above your news feed (refreshing automatically every 60 seconds via ESPN's public scoreboard API):</p>
+          <ul class="docs-list">
+            <li><strong>15 Supported Leagues:</strong> FIFA World Cup, UEFA Champions League, Premier League, La Liga, Bundesliga, Serie A, Ligue 1, MLS, NBA, WNBA, Men's College Basketball, NFL, College Football, MLB, and NHL.</li>
+            <li><strong>Spoiler-Free Scheduling:</strong> Enable <strong>Hide Upcoming Games</strong> to keep scheduled match cards hidden until 10 minutes before kickoff.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="plugins-utilities" class="docs-section">
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+          </svg>
+          Plugins &amp; Daily Utilities
+        </h2>
+        <p>Instead of relying on an unvetted extension marketplace, Leef bakes essential daily tools right into the browser and pairs them with a curated Plugin Store.</p>
+
+        <div class="docs-card">
+          <span class="feature-tag">v1.2.0+</span>
+          <h4>Curated Plugin Store</h4>
+          <p>Open the <strong>Plugin Store</strong> from the Leef Hub or the toolbar <strong>Plugins</strong> icon:</p>
+          <ul class="docs-list">
+            <li><strong>Discover Vetted Plugins:</strong> Browse and install lightweight official and community plugins hosted in the open-source <code>git-QTech/leef-plugins</code> repository—without your downloads ever being tracked by QTech.</li>
+            <li><strong>Custom GitHub Installs:</strong> Advanced users can also install third-party plugins directly from a GitHub repository URL (<code>user/repo</code>) under the <strong>Installed</strong> tab (only install custom plugins from authors you trust).</li>
+          </ul>
+        </div>
+
+        <div class="docs-card">
+          <h4>Built-in Daily Utilities &amp; Shortcuts</h4>
+          <ul class="docs-list">
+            <li><strong>Per-Tab Volume Booster (Up to 200%):</strong> Enable <strong>Per-Tab Volume Booster</strong> in <strong>Settings &gt; Appearance</strong>, then open the top-right <strong>Quick Settings</strong> menu to boost quiet audio or video tabs up to <code>200%</code> independently.</li>
+            <li><strong>Quick Settings Tile Menu:</strong> One-click access to the built-in <strong>Screenshot</strong> capture tool, <strong>What's New</strong> release notes, <strong>Bug Report</strong>, <strong>Troubleshooter</strong>, and full <strong>Settings</strong>.</li>
+            <li><strong>Find in Page &amp; Downloads:</strong> Press <span class="shortcut">Ctrl + F</span> (or <span class="shortcut">F3</span>) to search text on any page, manage bookmarks from the toolbar star menu, and track active file downloads via the animated toolbar progress ring.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Performance & Labs -->
+      <section id="efficiency-mode" class="docs-section">
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+          </svg>
+          Performance &amp; Limiters
+        </h2>
+        <p>Take direct control over how much memory and battery Leef uses under <strong>Settings &gt; Performance</strong>.</p>
+        <div class="docs-card">
+          <h4>Resource Controls</h4>
+          <ul class="docs-list">
+            <li><strong>Efficiency Mode:</strong> Reduces UI visual effects and throttles background tasks to keep CPU usage and fan noise low.</li>
+            <li><strong>CPU Limiter:</strong> Fine-tune per-tab CPU allowance from <code>10%</code> to <code>100%</code> to extend laptop battery life.</li>
+            <li><strong>RAM Limiter:</strong> Set a target memory ceiling (up to <code>4000 MB</code>, or <code>0</code> to disable) so Leef automatically freezes idle tabs when total memory approaches your budget.</li>
+            <li><strong>Background Activity Limits:</strong> Suspends inactive background tabs after 5 minutes to reclaim RAM automatically (toggle off if you keep long-running background web apps or audio streams open).</li>
+          </ul>
         </div>
       </section>
 
@@ -808,20 +858,35 @@
         <h2>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round">
-            <path
-              d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+            <path d="M9 3h6v4l4 8a3 3 0 0 1-2.68 4.34H7.68A3 3 0 0 1 5 15l4-8V3z" />
+            <line x1="8" y1="3" x2="16" y2="3" />
           </svg>
           Leef Labs
         </h2>
-        <p>Experimental tools that can be toggled in <code>leef://labs</code>. These are works in progress and may not
-          be stable.</p>
+        <p>Experimental privacy and power-user features available via the <strong>Labs</strong> button on the Leef Hub or <strong>Settings &gt; Advanced &gt; Labs</strong>. Labs features are works in progress and may affect site compatibility.</p>
+
         <div class="docs-card">
-          <h4>Slop Scanner</h4>
-          <p>Analyzes highlighted text for common markers of AI-generated content. Simply select a passage, right-click, and select <strong>"Detect AI Text"</strong> for a heuristic gut-check. It's not perfect (nothing is), but it helps identify potential slop in real-time.</p>
+          <h4>Fingerprinting Protection Suite</h4>
+          <p>Toggle the master <strong>Fingerprinting Protection</strong> switch to configure granular anti-tracking defenses:</p>
+          <ul class="docs-list">
+            <li><strong>Ghost Mode &amp; CSS Tracking Sanitizer:</strong> Injects subtle random noise into fingerprinting APIs and strips invisible CSS tracking pixels.</li>
+            <li><strong>Hardware Cloak &amp; Audio Scrambler:</strong> Spoofs reported RAM, CPU cores, and WebGL identifiers, and randomizes <code>AudioContext</code> signatures.</li>
+            <li><strong>Stealth User Agent, Timezone Spoof (UTC), Font Masking, &amp; DNT Header:</strong> Additional browser surface hardening for high-privacy sessions.</li>
+          </ul>
         </div>
 
+        <div class="docs-card">
+          <h4>Experimental Content &amp; Web Tools</h4>
+          <ul class="docs-list">
+            <li><strong>AI Content Heuristics:</strong> Analyzes highlighted text locally for linguistic patterns commonly associated with synthetic/AI writing and presents a detailed <strong>Linguistic Diagnostic Report</strong>.</li>
+            <li><strong>Block DRM Content:</strong> Blocks all Widevine/EME DRM requests for users who want a strictly DRM-free open web (note: streaming sites like Netflix and Spotify will not play while enabled).</li>
+            <li><strong>Wayback Machine Suggest:</strong> Offers an archived Internet Archive snapshot automatically when a webpage fails to load or returns a 404.</li>
+            <li><strong>Region Independence &amp; YouTube Warp Speed:</strong> Strips forced regional SafeSearch locks and fast-forwards unskippable YouTube ads at 16x speed.</li>
+          </ul>
+        </div>
       </section>
 
+      <!-- Troubleshooting -->
       <section id="recovery-mode" class="docs-section">
         <h2>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -832,15 +897,19 @@
           </svg>
           Recovery Mode
         </h2>
-        <p>If Leef is crashing or behaving unexpectedly, Recovery Mode provides a safe way to diagnose and fix the
-          issue.</p>
+        <p>If Leef fails to start properly or encounters a persistent configuration issue, Recovery Mode gives you five dedicated repair and diagnostic tools before the browser loads.</p>
         <div class="docs-card">
-          <h4>How to trigger</h4>
-          <p>Hold the <span class="shortcut">Shift</span> key while launching Leef. A specialized menu will appear
-            allowing you to reset your configuration or clear app data without losing your bookmarks.</p>
+          <h4>How to Trigger &amp; Available Actions</h4>
+          <p>Hold the <span class="shortcut">Shift</span> key while launching Leef (on Windows, macOS, or Linux), or launch the binary from your terminal with the <code>--recovery</code> flag:</p>
+          <ul class="docs-list">
+            <li><strong>Reset Window:</strong> Restores the browser window to its default <code>1200&times;800</code> size centered on your main monitor (preserves all data and bookmarks).</li>
+            <li><strong>Open AppData:</strong> Opens Leef's local profile folder directly in File Explorer, Finder, or your Linux file manager so you can back up files first.</li>
+            <li><strong>Report Bug:</strong> Generates a privacy-scrubbed <code>leef-diagnostic.txt</code> log (automatically redacting your OS username/home path) to attach to a GitHub issue.</li>
+            <li><strong>Reset Config:</strong> Resets your settings, appearance, and bookmarks back to factory defaults.</li>
+            <li><strong>Rebuild AppData (Nuclear Option):</strong> Performs a complete factory wipe—clearing cache, cookies, sessions, settings, and all local data.</li>
+          </ul>
           <img src="docs_recovery_mode.png" alt="Recovery Mode Menu" class="docs-img">
-          <span class="docs-img-caption">Note: Interface shown is from v0.5.2 and is subject to change during
-            development.</span>
+          <span class="docs-img-caption">Recovery Mode gives you direct access to window repair, profile folder backup, scrubbed logs, and factory resets.</span>
         </div>
       </section>
 
@@ -853,11 +922,15 @@
           </svg>
           Resetting AppData
         </h2>
-        <p>If Recovery Mode doesn't resolve the issue, you can perform a full reset of Leef's data.</p>
+        <p>If you need to manually back up or wipe Leef's profile directory while the browser is closed, locate your OS user-data folder below (or click <strong>Open AppData</strong> inside <a href="#recovery-mode" style="color: var(--primary-color); font-weight: 600;">Recovery Mode</a>):</p>
         <div class="docs-card">
-          <h4>Manual Reset</h4>
-          <p>On Windows, navigate to: <code>%APPDATA%/Leef</code> and delete the folder. This will remove all your
-            settings, history, and bookmarks, so make sure you've saved anything you need first.</p>
+          <h4>Profile Folder Locations</h4>
+          <ul class="docs-list">
+            <li><strong>Windows:</strong> <code>%APPDATA%\Leef Browser</code> (or <code>%APPDATA%\private-browser</code> on older builds)</li>
+            <li><strong>macOS:</strong> <code>~/Library/Application Support/Leef Browser</code> (or <code>private-browser</code>)</li>
+            <li><strong>Linux:</strong> <code>~/.config/Leef Browser</code> (or <code>~/.config/private-browser</code>)</li>
+          </ul>
+          <p style="margin-bottom: 0;">Deleting this folder removes all local settings, history, cookies, and bookmarks—back up anything important before deleting.</p>
         </div>
       </section>
 
@@ -871,60 +944,37 @@
           </svg>
           Other Common Issues
         </h2>
-        <p>Issues related to the underlying Chromium engine or general browser behavior.</p>
+        <p>Solutions for engine-level Chromium behaviors, media streaming, and network settings.</p>
 
         <div class="docs-card">
-          <h4>Hardware Acceleration</h4>
-          <p>If you experience visual glitches, black screens, or screen flickering, try toggling <strong>Hardware
-              Acceleration</strong> in <strong>Settings &gt; Performance</strong>. Some graphics cards have
-            compatibility issues with Chromium's GPU process.</p>
+          <h4>Media Playback (Widevine DRM)</h4>
+          <p>To keep Leef 100% open source and free of proprietary blobs, Leef does not bundle Google's closed-source Widevine binary inside its installer. Instead, on startup Leef automatically detects and loads the signed Widevine CDM module if <strong>Google Chrome</strong> or <strong>Microsoft Edge</strong> (or system Chromium on Linux) is installed on your machine.</p>
+          <p style="margin-bottom: 0;">When DRM is active on sites like Netflix, Disney+, or Spotify, a <strong>DRM</strong> badge appears in the address bar. If streaming fails, confirm Chrome or Edge is installed locally and verify that <strong>Block DRM Content</strong> is not enabled in <strong>Leef Labs</strong>.</p>
         </div>
 
         <div class="docs-card">
-          <h4>High Memory / CPU Usage</h4>
-          <p>Chromium can be resource-intensive. If Leef is using too much RAM, check the internal <strong>Task
-              Manager</strong> (Press <span class="shortcut">Shift + Esc</span>) to see which tab is the culprit. We
-            also recommend enabling <strong>Efficiency Mode</strong> to hibernate inactive tabs.</p>
+          <h4>GPU &amp; Visual Glitches</h4>
+          <p>If you experience black windows or screen flickering due to graphics driver conflicts with Chromium's GPU process, launch Leef from your terminal with the <code>--disable-gpu</code> flag, or reset corrupted window bounds using <strong>Reset Window</strong> in <a href="#recovery-mode" style="color: var(--primary-color); font-weight: 600;">Recovery Mode</a>.</p>
         </div>
 
         <div class="docs-card">
           <h4>"Leef is already running"</h4>
-          <p>If the browser won't open because it thinks it's already running, open your system <strong>Task
-              Manager</strong> (Ctrl+Shift+Esc), find any <code>leef.exe</code> processes, and click <strong>End
-              Task</strong>. This usually happens if the browser didn't close cleanly.</p>
+          <p>If Leef reports that an instance is already running, check Windows <strong>Task Manager</strong>, macOS <strong>Activity Monitor</strong>, or <code>ps</code> on Linux and close any lingering Leef processes. Also ensure you are running the native build for your OS rather than running the Windows <code>.exe</code> inside Wine or Proton.</p>
         </div>
 
         <div class="docs-card">
-          <h4>Page Crashes ("Aw, Snap!")</h4>
-          <p>If a specific tab keeps crashing, it's often a conflict with the site's JavaScript. Try clearing the cache
-            for that site via the <strong>Globe Icon &gt; Clear Site Cookies</strong>. If it persists, try disabling
-            <strong>Hardware Acceleration</strong>.
-          </p>
+          <h4>Page Crashes &amp; Site Glitches</h4>
+          <p>If a specific site misbehaves, click the address bar <strong>Globe Icon &gt; Clear Site Cookies</strong> and reload. If you have experimental Fingerprinting flags enabled in <strong>Leef Labs</strong> (such as <strong>Stealth User Agent</strong> or <strong>Hardware Cloak</strong>), try toggling them off.</p>
         </div>
 
         <div class="docs-card">
-          <h4>Network Errors (ERR_...)</h4>
-          <p>Common errors like <code>ERR_CONNECTION_RESET</code> or <code>ERR_NAME_NOT_RESOLVED</code> are usually
-            related to your local network or DNS. Try restarting your router, or check if <strong>DNS over
-              HTTPS</strong> in <strong>Settings &gt; Advanced</strong> is causing conflicts with your ISP.</p>
+          <h4>Network &amp; Certificate Errors (<code>ERR_...</code>)</h4>
+          <p>For <code>ERR_CONNECTION_RESET</code> or <code>ERR_NAME_NOT_RESOLVED</code>, check whether <strong>DNS over HTTPS</strong> or custom <strong>Proxy Settings</strong> under <strong>Settings &gt; Advanced</strong> conflict with your network/ISP. For SSL certificate warnings ("Your connection is not private"), verify that your OS clock and timezone are synced automatically.</p>
         </div>
 
         <div class="docs-card">
-          <h4>Certificate Errors</h4>
-          <p>If you see "Your connection is not private," check your system's date and time settings. Chromium-based
-            browsers are very strict about time synchronization for SSL certificates.</p>
-        </div>
-
-        <div class="docs-card">
-          <h4>Media Playback (DRM)</h4>
-          <p>Leef supports Widevine DRM for services like Netflix and Spotify. If these sites won't play, ensure your
-            internet connection is stable and that you aren't using an aggressive VPN that blocks DRM verification
-            servers. DRM is enabled by default and cannot be disabled.</p>
-        </div>
-
-        <div class="docs-card">
-          <h4>Extensions Support</h4>
-          <p>Leef does not support external browser extensions at this time. We are currently exploring ways to implement extension support in future updates while fully maintaining our strict privacy standards.</p>
+          <h4>Chrome Web Store Extensions vs. Leef Plugins</h4>
+          <p>Leef intentionally does not connect to the unvetted Chrome Web Store. Instead, core protections (Ad/Tracker Blocker, AI Overview Blocker, GPC, Volume Booster) are built natively into the browser, and optional add-ons can be installed from the <a href="#plugins-utilities" style="color: var(--primary-color); font-weight: 600;">Leef Plugin Store</a>.</p>
         </div>
       </section>
 
@@ -939,13 +989,11 @@
           </svg>
           Bug Reporting
         </h2>
-        <p>Found a bug? We want to hear about it. Depending on the nature of the issue, you can report it through our
-          public or private channels.</p>
+        <p>Found a bug? You can generate a privacy-scrubbed diagnostic log anytime via <strong>Settings &gt; Advanced &gt; Generate Diagnostics Log</strong> (or from Recovery Mode) and reach us through our public or private channels.</p>
 
         <div class="docs-card">
           <h4>Public Issues (GitHub)</h4>
-          <p>For general bugs, feature requests, or UI issues, please use our GitHub repository. This allows other users
-            to see if their issue is already being addressed.</p>
+          <p>For general bugs, feature requests, or UI issues, please use our GitHub repository. Attaching your local <code>leef-diagnostic.txt</code> file helps us reproduce issues much faster.</p>
           <a href="https://github.com/git-QTech/leef/issues" class="btn btn-secondary" style="margin-top: 1rem;">
             Open GitHub Issues
           </a>
@@ -961,16 +1009,13 @@
         </div>
 
         <div class="docs-card">
-          <h4>Serious or Private Issues</h4>
-          <p>If you've found a security vulnerability or a serious bug that requires privacy, please use our private
-            reporting form. This goes directly to the core team.</p>
+          <h4>Serious or Security Issues</h4>
+          <p>If you've found a security vulnerability or a serious bug that requires coordinated disclosure, please use our private reporting form (or review our <a href="security" style="color: var(--primary-color); font-weight: 600;">Security Policy</a>). Critical patches are issued within 14 days of a verified report.</p>
           <a href="https://forms.gle/upGc1dvPYaoBw4o96" class="btn btn-primary" style="margin-top: 1rem;">
             Private Bug Report
           </a>
         </div>
       </section>
-
-
 
       <section id="legal" class="docs-section">
         <h2>Legal Disclaimer</h2>
@@ -1008,7 +1053,7 @@
           <ul class="footer-list">
             <li><a href="https://bsky.app/profile/leefbrowser.bsky.social">Leef on Bluesky</a></li>
             <li><a href="https://bsky.app/profile/qtech.bsky.social">QTech on Bluesky</a></li>
-            <li><a href="https://madebyqtech.substack.com" target="_blank">Blog</a></li>
+            <li><a href="blog/">Blog</a></li>
             <li><a href="docs#bug-reporting">Report a Bug</a></li>
             <li><a href="https://github.com/git-QTech/leef/issues">Contribute</a></li>
           </ul>
@@ -1019,7 +1064,7 @@
           <ul class="footer-list">
             <li><a href="privacy">Privacy Policy</a></li>
             <li><a href="security">Security Policy</a></li>
-            <li><a href="codebase-policy">Codebase & Fork Policy</a></li>
+            <li><a href="codebase-policy">Codebase &amp; Fork Policy</a></li>
             <li><a href="licensing">Licensing</a></li>
           </ul>
         </div>
@@ -1041,33 +1086,47 @@
   </footer>
 
   <script>
-    // Simple script for sidebar active state and smooth scroll tracking
-    window.addEventListener('scroll', () => {
-      const sections = document.querySelectorAll('.docs-section');
-      const navLinks = document.querySelectorAll('.sidebar-link');
+    // Sidebar active state and scroll tracking
+    const sidebarLinks = Array.from(document.querySelectorAll('.sidebar-link'));
+    const trackedSections = sidebarLinks
+      .map(link => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
 
-      let current = '';
-      sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        if (pageYOffset >= sectionTop - 200) {
-          current = section.getAttribute('id');
-        }
+    function setActiveSidebar(id) {
+      sidebarLinks.forEach(link => {
+        link.classList.toggle('active', Boolean(id) && link.getAttribute('href') === '#' + id);
       });
+    }
 
-      navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (current && link.getAttribute('href').includes(current)) {
-          link.classList.add('active');
+    function updateActiveSidebar() {
+      // Account for html scroll-padding-top (80px) + .docs-section scroll-margin-top (140px) = 220px
+      const activationOffset = 250;
+      let current = trackedSections[0]?.id || '';
+
+      for (const section of trackedSections) {
+        if (section.getBoundingClientRect().top <= activationOffset) {
+          current = section.id;
         }
+      }
+
+      setActiveSidebar(current);
+    }
+
+    sidebarLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        const id = (link.getAttribute('href') || '').replace(/^#/, '');
+        if (id) setActiveSidebar(id);
       });
     });
+
+    window.addEventListener('scroll', updateActiveSidebar, { passive: true });
+    window.addEventListener('hashchange', updateActiveSidebar);
+    updateActiveSidebar();
 
     // Troubleshooting Wizard Logic
     const wizard = document.getElementById('troubleshooter-wizard');
     if (wizard) {
       const steps = wizard.querySelectorAll('.troubleshooter-step');
-      const resetBtn = wizard.querySelectorAll('.troubleshooter-reset');
 
       wizard.addEventListener('click', (e) => {
         const btn = e.target.closest('.troubleshooter-btn');
@@ -1117,6 +1176,7 @@
       });
     });
   </script>
+  <script src="troubleshooter-i18n.js?v=1.0.0"></script>
 </body>
 
 </html>
