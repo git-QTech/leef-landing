@@ -455,6 +455,24 @@
 
       const MAIL_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>`;
 
+      const SEARCH_PLACEHOLDERS = {
+        all: 'Search All Listed Sites (e.g. proton.me, youtube, github, amazon)...',
+        verified: 'Search Manually Verified sites (e.g. proton.me, github, youtube)...',
+        blocked: 'Search No GPC Support blocklist (e.g. amazon, netflix, reddit, tiktok)...'
+      };
+
+      const TAB_LABELS = {
+        all: 'All Listed Sites',
+        verified: 'Manually Verified',
+        blocked: 'No GPC Support (Blocklist)'
+      };
+
+      function updateSearchPlaceholder() {
+        if (searchInput) {
+          searchInput.placeholder = SEARCH_PLACEHOLDERS[activeFilter] || SEARCH_PLACEHOLDERS.all;
+        }
+      }
+
       function renderCounts() {
         const vCount = allEntries.filter(e => e.status === 'verified').length;
         const bCount = allEntries.filter(e => e.status === 'blocked').length;
@@ -501,15 +519,35 @@
         if (filtered.length === 0) {
           const suggestedDomain = q.replace(/[^a-z0-9.*-]/g, '') || '';
           const mailHref = buildMailtoUrl(suggestedDomain || q, 'Not currently listed in directory');
+          const tabHint = activeFilter !== 'all'
+            ? ` in <strong>${escapeHtml(TAB_LABELS[activeFilter])}</strong>`
+            : '';
+          const switchAllBtn = activeFilter !== 'all'
+            ? `<button type="button" id="gpc-switch-all-btn" class="btn btn-secondary" style="cursor: pointer;">Search All Listed Sites</button>`
+            : '';
           containerEl.innerHTML = `
             <div class="docs-card" style="margin: 0; text-align: center;">
-              <h4 style="justify-content: center;">No matching domains found${q ? ` for "${escapeHtml(q)}"` : ''}</h4>
+              <h4 style="justify-content: center;">No matching domains found${q ? ` for "${escapeHtml(q)}"` : ''}${tabHint}</h4>
               <p style="margin-bottom: 1.25rem; color: #555;">Remember that any website hosting its own <code>/.well-known/gpc.json</code> file is automatically verified live inside Leef Browser. Think this site belongs on our manual verification or non-compliant list?</p>
-              <a href="${escapeHtml(mailHref)}" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem;">
-                Submit "${escapeHtml(suggestedDomain || 'This Website')}" via Email
-              </a>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center;">
+                ${switchAllBtn}
+                <a href="${escapeHtml(mailHref)}" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+                  Submit "${escapeHtml(suggestedDomain || 'This Website')}" via Email
+                </a>
+              </div>
             </div>
           `;
+          const switchBtn = document.getElementById('gpc-switch-all-btn');
+          if (switchBtn) {
+            switchBtn.addEventListener('click', () => {
+              document.querySelectorAll('.gpc-filter-btn').forEach(b => {
+                b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+              });
+              activeFilter = 'all';
+              updateSearchPlaceholder();
+              renderList();
+            });
+          }
           return;
         }
 
@@ -597,6 +635,7 @@
           document.querySelectorAll('.gpc-filter-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           activeFilter = btn.getAttribute('data-filter') || 'all';
+          updateSearchPlaceholder();
           renderList();
         });
       });
@@ -634,6 +673,7 @@
           b.classList.toggle('active', b.getAttribute('data-filter') === activeFilter);
         });
       }
+      updateSearchPlaceholder();
       renderLegends();
       renderCounts();
       renderList();
@@ -653,7 +693,8 @@
           renderCounts();
           renderList();
           if (syncStatusEl && (vText || bText)) {
-            syncStatusEl.innerHTML = '<span class="gpc-sync-dot"></span><span>Live synced with official GitHub Gists</span>';
+            const syncedTime = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+            syncStatusEl.innerHTML = `<span class="gpc-sync-dot"></span><span>Live synced with official GitHub Gists &middot; ${escapeHtml(syncedTime)}</span>`;
           }
         }
       }).catch(() => {
