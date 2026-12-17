@@ -343,23 +343,38 @@
 
   <script>
     // Simple script for sidebar active state
-    window.addEventListener('scroll', () => {
-      const sections = document.querySelectorAll('.docs-section');
-      const navLinks = document.querySelectorAll('.sidebar-link');
-      let current = '';
-      sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        if (pageYOffset >= sectionTop - 200) {
-          current = section.getAttribute('id');
-        }
+    const sidebarLinks = Array.from(document.querySelectorAll('.sidebar-link'));
+    const trackedSections = sidebarLinks
+      .map(link => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+
+    function setActiveSidebar(id) {
+      sidebarLinks.forEach(link => {
+        link.classList.toggle('active', Boolean(id) && link.getAttribute('href') === '#' + id);
       });
-      navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (current && link.getAttribute('href').includes(current)) {
-          link.classList.add('active');
+    }
+
+    function updateActiveSidebar() {
+      const activationOffset = 250;
+      let current = trackedSections[0]?.id || '';
+      for (const section of trackedSections) {
+        if (section.getBoundingClientRect().top <= activationOffset) {
+          current = section.id;
         }
+      }
+      setActiveSidebar(current);
+    }
+
+    sidebarLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        const id = (link.getAttribute('href') || '').replace(/^#/, '');
+        if (id) setActiveSidebar(id);
       });
     });
+
+    window.addEventListener('scroll', updateActiveSidebar, { passive: true });
+    window.addEventListener('hashchange', updateActiveSidebar);
+    updateActiveSidebar();
   </script>
 </body>
 
