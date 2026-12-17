@@ -293,8 +293,8 @@ def parse_feed(
     required_norm = required_tag.strip().lower() if required_tag else None
 
     for item in channel.findall("item"):
-        title = (item.findtext("title") or "Untitled").strip()
-        subtitle = (item.findtext("description") or "").strip()
+        title = html.unescape((item.findtext("title") or "Untitled").strip())
+        subtitle = html.unescape((item.findtext("description") or "").strip())
         link = (item.findtext("link") or "").strip()
         pub_raw = (item.findtext("pubDate") or "").strip()
         author = (item.findtext("dc:creator", namespaces=NS) or "QTech").strip()
