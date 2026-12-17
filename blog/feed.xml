@@ -5,8 +5,15 @@
     <link>https://leefbrowser.site/blog/</link>
     <description>Release notes and development updates for Leef Browser by QTech.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 28 Jun 2026 05:52:24 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 10:00:51 +0000</lastBuildDate>
     <atom:link href="https://leefbrowser.site/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Safari finally sends Global Privacy Control. It’s off by default.</title>
+      <link>https://leefbrowser.site/blog/safari-finally-sends-global-privacy/</link>
+      <guid isPermaLink="true">https://leefbrowser.site/blog/safari-finally-sends-global-privacy/</guid>
+      <pubDate>Thu, 17 Dec 2026 10:00:51 +0000</pubDate>
+      <description>Apple&amp;#8217;s newest Safari can ask every website not to sell or share your personal information. You just have to go find the switch first.</description>
+    </item>
     <item>
       <title>Leef v1.1.0</title>
       <link>https://leefbrowser.site/blog/leef-v110/</link>

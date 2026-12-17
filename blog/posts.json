@@ -1,5 +1,26 @@
 [
   {
+    "slug": "safari-finally-sends-global-privacy",
+    "title": "Safari finally sends Global Privacy Control. It’s off by default.",
+    "subtitle": "Apple&#8217;s newest Safari can ask every website not to sell or share your personal information. You just have to go find the switch first.",
+    "excerpt": "Apple&#8217;s newest Safari can ask every website not to sell or share your personal information. You just have to go find the switch first.",
+    "meta_description": "Apple&#8217;s newest Safari can ask every website not to sell or share your personal information. You just have to go find the switch first.",
+    "substack_url": "https://madebyqtech.substack.com/p/safari-finally-sends-global-privacy",
+    "author": "QTech",
+    "tags": [
+      "gpc",
+      "leef",
+      "policy"
+    ],
+    "pub_ts": 1797501651,
+    "date_iso": "2026-12-17",
+    "date_rfc2822": "Thu, 17 Dec 2026 10:00:51 +0000",
+    "date_display": "December 17, 2026",
+    "read_minutes": 3,
+    "cover_image": null,
+    "body_html": "<p>Starting with version 27.3 of iOS, iPadOS, macOS, and visionOS, Safari supports Global Privacy Control (GPC). Turn it on once, and Safari asks every website you visit not to sell or share your personal information, instead of making you opt out site by site.</p><p>That&#8217;s good news! It&#8217;s also buried&#8230;</p><h2>Where Safari put it</h2><p>Apple says the setting is off by default. If you want it on, here&#8217;s where it lives:</p><div class=\"callout-block\" data-callout=\"true\"><h3>iPhone, iPad, and Vision Pro</h3><p>1. Open Settings, tap Apps, then tap Safari.</p><p>2. Tap Advanced.</p><p>3. Under Privacy, turn on Use Global Privacy Control, then tap Turn On.</p></div><div class=\"callout-block\" data-callout=\"true\"><h3>Mac</h3><p>1. Open Safari, then choose Settings from the Safari menu.</p><p>2. Click Advanced.</p><p>3. Next to Privacy, select Use Global Privacy Control, then click Turn On.</p></div><p>Do that on each device. Apple also warns that some websites might change how they work, or not work correctly, with the setting on.</p><h2>What the signal actually does</h2><p>GPC is a request your browser sends with your visit: don&#8217;t sell or share my personal information. It isn&#8217;t a blocker, and it doesn&#8217;t make you anonymous. Each website is responsible for how it responds, and in some places laws require certain businesses to honour the signal as an opt-out request.</p><p>So the honest version is: sending the signal matters, and whether a site listens still depends on the site and the law that applies to it. That&#8217;s exactly why we keep track of which sites support GPC and which don&#8217;t.</p><p>Safari 27.3: GPC is available, off by default, and tucked under Advanced settings. Nothing is sent until you find it and turn it on, on every device.</p><p>Leef: GPC is on from the start. Leef sends the signal with every request, automatically &#8212; no switch to hunt down.</p><h2>Why this is happening now</h2><p>California&#8217;s Opt Me Out Act (AB 566) becomes operative on January 1, 2027. From that date, a business covered by the law can&#8217;t develop or maintain a browser that doesn&#8217;t include a consumer-configurable setting for sending an opt-out preference signal. The setting has to be easy for a reasonable person to locate and configure, and the browser maker has to explain publicly how the signal works and what it&#8217;s meant to do.</p><p>Note what the law does and doesn&#8217;t say. It requires the setting to exist. It doesn&#8217;t require the signal to be on by default. That choice is still each browser&#8217;s to make &#8212; and it&#8217;s the whole difference between a privacy feature and a privacy default.</p><p>Our take: if you use Safari, go turn it on. A signal that exists but never gets sent protects nobody. And if you&#8217;d rather not dig through Advanced settings to ask websites to leave your data alone, that&#8217;s the browser we&#8217;re building.</p><h2>Sources</h2><p><a href=\"https://support.apple.com/en-us/149195\"><span data-color=\"#6aa84f\" style=\"color: rgb(106, 168, 79);\">Apple Support &#8212; Use Global Privacy Control in Safari</span></a></p><p><a href=\"https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB566\"><span data-color=\"#6aa84f\" style=\"color: rgb(106, 168, 79);\">California AB 566 &#8212; California Opt Me Out Act</span></a></p><p><a href=\"https://leefbrowser.site/docs#gpc\"><span data-color=\"#6aa84f\" style=\"color: rgb(106, 168, 79);\">Leef documentation &#8212; GPC Signal</span></a></p>"
+  },
+  {
     "slug": "leef-v110",
     "title": "Leef v1.1.0",
     "subtitle": "Live Sports Scores & News Control",
